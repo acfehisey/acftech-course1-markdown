@@ -1,0 +1,73 @@
+---
+title: Appendix D - Lab Teardown and Reset
+document_type: optional_appendix
+version: 1.0
+status: draft
+owner: ACFTECH
+appendix: D
+estimated_active_time: 35-55 minutes
+operational_impact: destructive development target change
+training_operating_system: rhel_9
+ansible_control_environment: rhel_9
+fips_enabled: true
+---
+
+# Appendix D - Lab Teardown and Reset
+
+## Purpose
+
+Create a separate, explicitly confirmed teardown playbook that removes only the Course 1 application, database, user, and artifact state, then proves the lab can be rebuilt.
+
+## Learning objectives
+
+- Choose and document a teardown level.
+- Require an exact confirmation phrase.
+- Use explicit paths and purpose-built modules.
+- Make teardown itself idempotent.
+- Rebuild and verify the normal deployment.
+
+## Governing safety boundaries
+
+- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
+- Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
+- Use only approved RHEL 9 development systems. Do not run course automation against production or pre-production.
+- Require human review before implementation, target execution, deployment, publication, or approval.
+- Keep SELinux enabled. Do not disable certificate validation, SSH host-key validation, or FIPS controls to make an exercise pass.
+- The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
+- Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
+
+## Workflow
+
+### 1. Select the level
+
+Default to Level 2: remove application files, protected configuration, artifact, training database, and application user while preserving packages and service installation.
+
+### 2. Create a separate playbook
+
+Use `playbooks/teardown_lamp.yml`; do not add a destroy switch to the deployment playbook.
+
+### 3. Validate destructive scope
+
+Assert RHEL 9, approved identifiers, expected paths, teardown level, and the exact confirmation phrase. Do not recursively remove shared directories.
+
+### 4. Execute twice
+
+Run without confirmation to prove a safe block, review check mode, perform the approved teardown, and run again to prove no repeated change.
+
+### 5. Rebuild twice
+
+Run the deployment playbook to recreate the lab, validate both pages, and run again cleanly.
+
+## Validation and evidence
+
+- No unrelated path, user, database, package, service, or AWS resource is changed.
+- Teardown and rebuild second runs are clean.
+- Rollback and validation records are complete.
+
+## Completion evidence
+
+- Optional teardown branch ready for review.
+
+## Safe stopping point
+
+Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.

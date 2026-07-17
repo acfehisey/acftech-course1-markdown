@@ -1,0 +1,72 @@
+---
+title: Module 9 - Controlled Site Change and Idempotence
+document_type: learner_module
+version: 1.0
+status: draft
+owner: ACFTECH
+module_number: 9
+estimated_active_time: 35-45 minutes
+operational_impact: development target change
+training_operating_system: rhel_9
+ansible_control_environment: rhel_9
+fips_enabled: true
+---
+
+# Module 9 - Controlled Site Change and Idempotence
+
+## Purpose
+
+Add a second PHP page and two-way navigation to demonstrate that an idempotent playbook changes the target once when desired state changes, then remains stable.
+
+## Learning objectives
+
+- Add `about.php` through a template.
+- Preserve the database-backed home page.
+- Validate both pages and links.
+- Compare baseline, first change run, second run, and drift correction.
+
+## Governing safety boundaries
+
+- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
+- Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
+- Use only approved RHEL 9 development systems. Do not run course automation against production or pre-production.
+- Require human review before implementation, target execution, deployment, publication, or approval.
+- Keep SELinux enabled. Do not disable certificate validation, SSH host-key validation, or FIPS controls to make an exercise pass.
+- The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
+- Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
+
+## Workflow
+
+### 1. Establish a clean baseline
+
+Run the existing playbook and record no unexplained changes before editing.
+
+### 2. Implement the bounded change
+
+Add minimal about-page variables, update the home template link, create `about.php.j2`, and add one template task without an Apache notification.
+
+### 3. Validate both pages
+
+Use read-only URI tasks to require status 200, database-backed home content, the about link, about-page content, and the return link.
+
+### 4. Demonstrate idempotence
+
+The first change run changes only the two pages. The second run reports both as `ok`. Manually drift the about page, run the playbook to correct it, then run again cleanly.
+
+## Validation and evidence
+
+- First change run and second run compared task by task.
+- No database, service, or handler change occurs.
+- Controlled site drift is corrected.
+
+## Completion evidence
+
+- Controlled site-change milestone committed.
+
+## Safe stopping point
+
+Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
+
+## Continue to
+
+`10-validation-debugging-and-ai-review.md`

@@ -1,0 +1,73 @@
+---
+title: Module 1 - Safe AI Use for Automation
+document_type: learner_module
+version: 1.0
+status: draft
+owner: ACFTECH
+module_number: 1
+estimated_active_time: 25-35 minutes
+operational_impact: local only
+training_operating_system: rhel_9
+ansible_control_environment: rhel_9
+fips_enabled: true
+---
+
+# Module 1 - Safe AI Use for Automation
+
+## Purpose
+
+Establish a practical boundary for using AI during automation development. Learners distinguish planning, code generation, review, execution, and approval, and learn to sanitize evidence before sharing it with an AI system.
+
+## Learning objectives
+
+- Classify information as safe, restricted, secret, or environment-specific.
+- Create bounded prompts that forbid target access, credentials, and scope expansion.
+- Review AI output as an untrusted proposal rather than production-approved code.
+- Record accepted and rejected recommendations.
+
+## Governing safety boundaries
+
+- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
+- Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
+- Use only approved RHEL 9 development systems. Do not run course automation against production or pre-production.
+- Require human review before implementation, target execution, deployment, publication, or approval.
+- Keep SELinux enabled. Do not disable certificate validation, SSH host-key validation, or FIPS controls to make an exercise pass.
+- The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
+- Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
+
+## Workflow
+
+### 1. Define the authority order
+
+Use current ACF/HHS policy first, followed by approved standards, tool guidance, project requirements, and examples. State uncertainty rather than inventing a requirement.
+
+### 2. Create a safe prompt checklist
+
+Every implementation prompt identifies allowed files, prohibited actions, validation commands, target-access restrictions, and the expected response format.
+
+### 3. Practice sanitization
+
+Replace real hostnames, account identifiers, usernames, URLs, and paths with descriptive placeholders. Retain only the evidence needed to diagnose the issue.
+
+### 4. Define human gates
+
+Human review is required before changing the target, deploying, publishing, approving, or changing security and authorization boundaries.
+
+## Validation and evidence
+
+- A sanitized example prompt is reviewed.
+- A prohibited-data checklist is recorded.
+- One unsafe AI recommendation is identified and rejected.
+
+## Completion evidence
+
+- Safe-use checklist complete.
+- Learner can explain why AI output is not an approval artifact.
+
+## Safe stopping point
+
+Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
+
+## Continue to
+
+`02-linux-vscode-git-codex-setup.md`
