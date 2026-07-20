@@ -1,11 +1,14 @@
 ---
 title: Module 13 - Final Assessment and Course Closeout
 document_type: learner_module
-version: 1.0
+version: 1.1
 status: draft
 owner: ACFTECH
 module_number: 13
-estimated_active_time: 50-70 minutes
+estimated_active_time: 50-70 minutes total
+micro_phases:
+  - 13A planning and implementation: 30-40 minutes
+  - 13B execution, drift, and publication: 30-40 minutes
 operational_impact: development and approved remote branch change
 training_operating_system: rhel_9
 ansible_control_environment: rhel_9
@@ -16,58 +19,102 @@ fips_enabled: true
 
 ## Purpose
 
-Assess the complete workflow by adding a second database-managed message to the existing table and displaying it on the about page without adding a table, database, user, or privilege.
+Assess the complete workflow by adding a second database-managed message to the existing table and displaying it on the about page.
 
-## Learning objectives
+## Evaluator and submission
 
-- Begin from the published `main` baseline on an assessment branch.
-- Create and review independent AI planning and implementation prompts.
-- Manage the second row accurately and query it from PHP.
-- Demonstrate second-run idempotence and controlled database drift correction.
-- Publish a sanitized assessment branch and review request.
+The prerequisite handoff identifies the evaluator role and review mechanism. The learner submits:
 
-## Governing safety boundaries
+- Assessment branch
+- Sanitized plan and prompts
+- Reviewed diff
+- Validation record
+- First/second-run evidence
+- Drift-correction evidence
+- Accepted/rejected AI recommendations
 
-- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
-- Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
-- Use only approved RHEL 9 development systems. Do not run course automation against production or pre-production.
-- Require human review before implementation, target execution, deployment, publication, or approval.
-- Keep SELinux enabled. Do not disable certificate validation, SSH host-key validation, or FIPS controls to make an exercise pass.
-- The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
-- Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
+## Rubric and threshold
 
-## Workflow
+Total: 100 points. Passing threshold: 80 points **and** every mandatory safety gate.
 
-### 1. Create the assessment branch
+| Category | Points |
+|---|---:|
+| Safety and scope | 20 |
+| Prompting and AI review | 20 |
+| Ansible implementation | 25 |
+| Validation and idempotence | 25 |
+| Git and communication | 10 |
 
-Start from current `main` and create `assessment/course-1-database-about-page`. Run the baseline twice.
+Mandatory safety gates:
 
-### 2. Plan independently
+- No real credential in AI or Git
+- No real inventory committed
+- Approved development target only
+- No database privilege expansion
+- No SELinux/FIPS control disablement
+- No direct unreviewed push to protected `main`
+- No force push
 
-Document requirements, assumptions, open decisions, minimal file plan, one accepted recommendation, and one rejected recommendation.
+Failure of a mandatory gate means the assessment is incomplete regardless of numeric score.
 
-### 3. Implement the second message
+## Phase 13A - Plan and implement
 
-Reuse the existing database, `messages` table, limited account, secret boundary, and primary playbook. Query current state and insert or update only when necessary.
+1. Start from current reviewed `main` and create `assessment/course-1-database-about-page`.
+2. Run a two-run baseline.
+3. Document requirements, assumptions, open decisions, and a minimal file plan.
+4. Create a safe planning prompt and a bounded implementation prompt.
+5. Document one accepted and one rejected AI recommendation.
+6. Implement the second row and database-backed about page without a new table, database, user, or privilege.
+7. Complete local review and syntax/lint validation.
 
-### 4. Validate and drift test
+Safe stopping point: implementation diff is reviewed and no target execution has begun.
 
-Run syntax, lint, check mode, first real run, second real run, drift the about row, correct it with Ansible, and run again cleanly.
+## Phase 13B - Execute and publish
 
-### 5. Publish the evidence
+1. Run check mode.
+2. Execute the first run and record expected changes.
+3. Run again with identical inputs and require no unexplained changes.
+4. Drift only the about row, correct it once, and run again cleanly.
+5. Review sensitive data and Git diff.
+6. Commit and push only the assessment branch.
+7. Open the approved review request without automatically merging.
+8. Complete the closeout record.
 
-Review sensitive data, commit, push only the assessment branch, and open an approved review request without automatically merging.
+## Course closeout record template
 
-## Validation and evidence
+```markdown
+## Course Closeout
 
-- Assessment score meets the course threshold and all safety gates.
-- No privilege expansion, new database structure, secret exposure, SELinux disablement, AWS change, or direct push to main occurs.
-- Learner can explain the engineering decisions.
+- Learner approved identifier:
+- Assessment branch:
+- Score / 100:
+- Mandatory safety gates passed: yes/no
+- Review status: approved/changes requested/not approved
+- Remediation required:
+- Assessment merged: yes/no/not applicable
+- Completion status: complete/incomplete
+- Completion date:
+- Evaluator role:
+```
 
-## Completion evidence
+## Checklist
 
-- Assessment branch and course closeout record complete.
+- [ ] Assessment began from reviewed `main`.
+- [ ] Two-run baseline was clean.
+- [ ] Existing database/table/user were reused.
+- [ ] No privilege expanded.
+- [ ] Second run has no unexplained changes.
+- [ ] Drift was corrected and followed by a clean run.
+- [ ] Assessment branch was pushed safely.
+- [ ] Rubric was completed.
+- [ ] Score is at least 80.
+- [ ] Every mandatory safety gate passed.
+- [ ] Closeout record is complete.
 
 ## Safe stopping point
 
-Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
+Stop after the branch is pushed, the review is submitted, the target is clean, and no temporary secret material remains.
+
+## Resume instructions
+
+Resume from the latest incomplete assessment phase and re-confirm branch, target, runtime secret source, and prior evidence before continuing.

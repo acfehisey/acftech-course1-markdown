@@ -1,11 +1,11 @@
 ---
 title: Module 5 - Packages, Services, and Handlers
 document_type: learner_module
-version: 1.0
+version: 1.1
 status: draft
 owner: ACFTECH
 module_number: 5
-estimated_active_time: 35-50 minutes
+estimated_active_time: 30-40 minutes
 operational_impact: development target change
 training_operating_system: rhel_9
 ansible_control_environment: rhel_9
@@ -16,57 +16,91 @@ fips_enabled: true
 
 ## Purpose
 
-Make the first controlled target changes by installing approved LAMP packages and ensuring Apache and MariaDB are enabled and running.
+Perform the first controlled target changes using the approved package list, real inventory, and privilege-escalation boundary supplied in the course handoff.
 
-## Learning objectives
+## Required inputs
 
-- Validate the target is RHEL 9.
-- Use `ansible.builtin.dnf` with `state: present`, not `latest`.
-- Manage services with `ansible.builtin.systemd_service`.
-- Define handlers without notifying them until a real configuration change exists.
+From `00-course-prerequisites-and-supplied-materials.md` and the controlled course-input manifest:
 
-## Governing safety boundaries
+- Approved LAMP package names
+- Approved RHEL 9 target and real inventory values
+- Approved SSH and host-key method
+- Approved `become` method and scope
+- Target-execution reviewer
 
-- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
-- Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
-- Use only approved RHEL 9 development systems. Do not run course automation against production or pre-production.
-- Require human review before implementation, target execution, deployment, publication, or approval.
-- Keep SELinux enabled. Do not disable certificate validation, SSH host-key validation, or FIPS controls to make an exercise pass.
-- The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
-- Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
+## 1. Create the real inventory
 
-## Workflow
+Copy the tracked example:
 
-### 1. Create the real inventory
+```bash
+cp inventory/development.ini.example inventory/development.ini
+```
 
-Create `inventory/development.ini` outside AI and Git. Confirm the approved development target and privilege boundary.
+Replace placeholders only through the secure infrastructure handoff. Confirm Git ignores it:
 
-### 2. Add preflight checks
+```bash
+git check-ignore -v inventory/development.ini
+git status --short
+```
 
-Gather facts and assert RHEL 9. Validate only variables used by the package and service tasks.
+## 2. Enable approved privilege escalation
 
-### 3. Implement packages and services
+Module 2 intentionally used `become=False` while no target changes were authorized. For this module, enable escalation using **one** approved method from the handoff:
 
-Use separate tasks for packages, Apache, and MariaDB. Avoid shell, command, raw, firewall, database, PHP, and AWS work.
+- Inventory variables such as `ansible_become=true` and the approved method, or
+- Play-level `become: true`, or
+- An approved execution wrapper.
 
-### 4. Run twice
+Do not store a become password in inventory, Git, or AI prompts. Do not globally enable escalation without the approved scope.
 
-Perform check mode, a real run, and a second run. Investigate every unexpected change.
+## 3. Verify connectivity before changes
 
-## Validation and evidence
+```bash
+ansible lamp_servers -i inventory/development.ini -m ansible.builtin.ping
+ansible lamp_servers -i inventory/development.ini -m ansible.builtin.setup -a 'filter=ansible_distribution*'
+```
 
-- Packages and services reach intended state.
-- Second run has no unexplained changes.
-- No handler runs without notification.
+Confirm the target is RHEL 9 and the approved development host.
 
-## Completion evidence
+## 4. Use the supplied package list
 
-- Package/service milestone and validation record committed.
+Populate `lamp_packages` from the controlled course release manifest. Learners must not ask AI to select organization-approved packages.
+
+Use `ansible.builtin.dnf` with `state: present`, not `latest`.
+
+Manage Apache and MariaDB with separate `ansible.builtin.systemd_service` tasks. Define restart handlers only for future configuration changes; do not notify them for package presence or PHP source changes.
+
+## 5. Human review gate: first target change
+
+Submit:
+
+- Sanitized inventory structure
+- Package and service variable diff
+- Proposed tasks
+- Check-mode output summary
+- Rollback plan
+
+Do not execute a real change until the named reviewer approves it.
+
+## 6. Validate and execute
+
+Run syntax, lint when available, check mode, real execution, and an identical second run. Investigate every unexpected change.
+
+## Checklist
+
+- [ ] Approved package list was supplied.
+- [ ] Real inventory is ignored and untracked.
+- [ ] Approved privilege escalation is enabled only for the authorized scope.
+- [ ] Target identity and RHEL 9 version were confirmed.
+- [ ] Human review approved the first target change.
+- [ ] First run completed.
+- [ ] Second run has no unexplained changes.
+- [ ] No handler ran unnecessarily.
 
 ## Safe stopping point
 
-Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
+Stop after the second run is clean and validation evidence is recorded.
 
-## Continue to
+## Resume instructions
 
-`06-variables-templates-and-secret-boundaries.md`
+Confirm branch, clean working tree, ignored inventory, target identity, and the approved privilege method before continuing to Module 6.

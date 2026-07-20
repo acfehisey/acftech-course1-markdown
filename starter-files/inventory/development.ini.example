@@ -1,0 +1,9 @@
+# Copy to inventory/development.ini and replace values through the approved
+# infrastructure handoff. The real file is ignored by Git.
+[lamp_servers]
+RHEL9_DEVELOPMENT_HOST ansible_user=APPROVED_REMOTE_USER
+
+[lamp_servers:vars]
+# Set only when required by the approved environment handoff.
+# ansible_become=true
+# ansible_become_method=sudo

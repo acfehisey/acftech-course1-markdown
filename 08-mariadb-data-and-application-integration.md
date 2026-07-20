@@ -1,11 +1,15 @@
 ---
 title: Module 8 - MariaDB Data and PHP Integration
 document_type: learner_module
-version: 1.0
+version: 1.1
 status: draft
 owner: ACFTECH
 module_number: 8
-estimated_active_time: 45-60 minutes
+estimated_active_time: 45-60 minutes total
+micro_phases:
+  - 8A dependency and secret readiness: 20-30 minutes
+  - 8B implementation and first run: 25-35 minutes
+  - 8C second run and drift validation: 20-30 minutes
 operational_impact: development target change
 training_operating_system: rhel_9
 ansible_control_environment: rhel_9
@@ -16,63 +20,82 @@ fips_enabled: true
 
 ## Purpose
 
-Complete the database-backed application using an approved pinned MariaDB collection, a least-privilege application account, and a runtime password supplied outside AI and Git.
+Complete the database-backed application using supplied dependency approvals and an explicit runtime secret process.
 
-## Learning objectives
+## Required inputs
 
-- Pin the approved database collection and target Python dependency.
-- Create the database, table, message row, and localhost application user.
-- Grant only `SELECT` to the PHP account.
-- Render protected configuration and query MariaDB through PDO.
-- Perform task-level second-run idempotence review.
+The course owner/system owner must provide:
 
-## Governing safety boundaries
+- Supported Ansible Core range
+- Approved collection namespace and exact version
+- Approved collection source
+- Approved target Python database package
+- Approved MariaDB administrative access method
+- Password creation owner
+- Secure password-delivery/injection instructions
+- Minimum password policy reference
+- Reviewer and execution checkpoint
 
-- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
-- Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
-- Use only approved RHEL 9 development systems. Do not run course automation against production or pre-production.
-- Require human review before implementation, target execution, deployment, publication, or approval.
-- Keep SELinux enabled. Do not disable certificate validation, SSH host-key validation, or FIPS controls to make an exercise pass.
-- The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
-- Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
+Learners must not derive these organization decisions from AI output.
 
-## Workflow
+## Runtime secret contract
 
-### 1. Approve dependencies
+The playbook consumes `lamp_database_password`. The course handoff must specify exactly how the value is made available at runtime without placing it:
 
-Record the collection namespace, pinned version, supported Ansible Core range, target Python package, and approval source.
+- In Git
+- In normal variables
+- On a command line
+- In shell history
+- In AI prompts
+- In validation evidence
 
-### 2. Create database state
+The handoff must also identify who creates and rotates the training credential. Appendices A and B provide alternative implementations after the core course.
 
-Use purpose-built database modules and the approved Unix socket. Avoid shell SQL and repeated imports.
+## Phase 8A - Dependency and secret readiness
 
-### 3. Manage data accurately
+- Populate `requirements.yml` from the approved release manifest.
+- Install the approved collection through the approved source.
+- Add the approved RHEL Python database package to the package list.
+- Confirm the Ansible interpreter and package compatibility.
+- Validate the approved administrative Unix socket or other method.
+- Test only that the runtime secret source can supply the variable; do not print it.
+- Obtain implementation review approval.
 
-Query current state and insert or update only when needed so the second run reports meaningful results.
+Safe stopping point: dependencies are installed, the secret process is verified, and no database change has begun.
 
-### 4. Integrate PHP
+## Phase 8B - Implement and execute
 
-Load the protected configuration, use the limited account, prepared statements, generic errors, and escaped output.
+- Create the database with a purpose-built module.
+- Create a localhost application user with only `SELECT` on the training database.
+- Create the `messages` table.
+- Manage the `welcome` row with accurate change reporting.
+- Render protected PHP configuration outside the document root with `no_log: true`.
+- Query MariaDB through PDO with generic errors and escaped output.
+- Run the first execution and validate `Hello World from MariaDB`.
 
-### 5. Validate twice
+Safe stopping point: first run passes and all changed tasks are understood.
 
-Require the HTTP response to contain `Hello World from MariaDB`. Compare first and second runs task by task and correct drift.
+## Phase 8C - Idempotence and drift
 
-## Validation and evidence
+- Run again with identical inputs.
+- Compare task results individually.
+- Correct any repeated database-user, row, or template changes.
+- Drift only the training message through the approved administrative process.
+- Confirm Ansible corrects it once.
+- Run again cleanly.
 
-- No password appears in Git, prompts, or evidence.
-- Privileges are limited to SELECT.
-- Second run has no unexplained changes.
-- Controlled row drift is corrected and followed by a clean run.
+## Checklist
 
-## Completion evidence
+- [ ] Dependency versions and sources were supplied and pinned.
+- [ ] Target Python package was supplied.
+- [ ] Administrative database access method was supplied.
+- [ ] Password owner and secure runtime-delivery process were supplied.
+- [ ] No password entered Git, AI, commands, or evidence.
+- [ ] Application user has only approved privileges.
+- [ ] First run passed.
+- [ ] Second run has no unexplained changes.
+- [ ] Controlled row drift was corrected and followed by a clean run.
 
-- Database integration milestone committed.
+## Resume instructions
 
-## Safe stopping point
-
-Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
-
-## Continue to
-
-`09-controlled-site-change-and-idempotence.md`
+Resume at the next incomplete phase. Reconfirm dependency versions, runtime secret availability, branch state, and the latest validation record before execution.

@@ -1,0 +1,62 @@
+---
+# Instructor-controlled template. Do not put real secrets here.
+course_release_id: COURSE_RELEASE_ID
+support_contact_role: APPROVED_SUPPORT_QUEUE_OR_ROLE
+
+infrastructure:
+  control_host_provisioning_path: APPROVED_PATH
+  target_host_provisioning_path: APPROVED_PATH
+  target_environment_class: development
+  fips_verification_command: APPROVED_COMMAND
+  ssh_method: APPROVED_METHOD
+  host_key_process: APPROVED_PROCESS
+  privilege_escalation_method: APPROVED_BECOME_METHOD
+  privilege_escalation_scope: APPROVED_SCOPE
+
+software:
+  ansible_core_supported_range: APPROVED_RANGE
+  rhel_packages:
+    - httpd
+    - php
+    - php-mysqlnd
+    - mariadb-server
+    - APPROVED_PYTHON_DATABASE_PACKAGE
+  mysql_collection_name: APPROVED_COLLECTION_NAMESPACE
+  mysql_collection_version: APPROVED_EXACT_VERSION
+  mysql_collection_source: APPROVED_SOURCE
+
+artifact:
+  name: APPROVED_TRAINING_ARTIFACT
+  purpose: APPROVED_PURPOSE
+  source: APPROVED_SOURCE_OR_HANDOFF_PATH
+  version: APPROVED_VERSION
+  filename: APPROVED_FILENAME
+  checksum_algorithm: sha256
+  checksum: APPROVED_64_HEX_SHA256
+  archive: false
+  expected_contents:
+    - APPROVED_CONTENT
+  destination: APPROVED_DESTINATION
+
+secrets:
+  runtime_source_type: APPROVED_RUNTIME_SOURCE
+  learner_delivery_instructions_location: APPROVED_SECURE_LOCATION
+  database_admin_access_method: APPROVED_METHOD
+
+review:
+  submission_method: APPROVED_LMS_TICKET_OR_REPOSITORY_REVIEW
+  planning_reviewer_role: APPROVED_ROLE
+  implementation_reviewer_role: APPROVED_ROLE
+  deployment_reviewer_role: APPROVED_ROLE
+  publication_reviewer_role: APPROVED_ROLE
+
+repository:
+  provider: APPROVED_PROVIDER
+  owner_or_group: APPROVED_OWNER
+  repository_name: APPROVED_NAME
+  visibility: APPROVED_VISIBILITY
+  authentication_method: APPROVED_AUTH_METHOD
+  default_branch: main
+  required_approvals: APPROVED_COUNT
+  merge_strategy: APPROVED_STRATEGY
+  tag_permission_role: APPROVED_ROLE

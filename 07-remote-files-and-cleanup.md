@@ -1,11 +1,11 @@
 ---
 title: Module 7 - Remote Files, FIPS Checksums, and Cleanup
 document_type: learner_module
-version: 1.0
+version: 1.1
 status: draft
 owner: ACFTECH
 module_number: 7
-estimated_active_time: 25-35 minutes
+estimated_active_time: 30-40 minutes
 operational_impact: development target change
 training_operating_system: rhel_9
 ansible_control_environment: rhel_9
@@ -16,57 +16,55 @@ fips_enabled: true
 
 ## Purpose
 
-Add controlled retrieval of one approved, non-executable training artifact using SHA-256 validation and explicit cleanup.
+Download one instructor-approved non-executable training artifact, validate it with SHA-256, place it safely, and clean temporary content.
 
-## Learning objectives
+## Required input: artifact manifest
 
-- Use `ansible.builtin.get_url` with a trusted SHA-256 digest.
-- Reject MD5 and unsafe download patterns.
-- Place or extract only approved content.
-- Preserve useful failure evidence and clean successful temporary work.
+Do not select an artifact yourself. Obtain the completed artifact section of `instructor/course-inputs.example.yml` from the course owner. It must provide:
 
-## Governing safety boundaries
+- Name and purpose
+- Approved source or secure acquisition path
+- Version
+- Filename
+- SHA-256 digest
+- Archive flag
+- Expected contents
+- Final destination
+- Approval reference
 
-- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
-- Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
-- Use only approved RHEL 9 development systems. Do not run course automation against production or pre-production.
-- Require human review before implementation, target execution, deployment, publication, or approval.
-- Keep SELinux enabled. Do not disable certificate validation, SSH host-key validation, or FIPS controls to make an exercise pass.
-- The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
-- Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
+Stop if the source provides only MD5 or if the digest cannot be independently approved.
 
 ## Workflow
 
-### 1. Approve the artifact
+1. Record the supplied artifact metadata in the sanitized design record.
+2. Validate that the algorithm equals `sha256` and the digest is 64 hexadecimal characters.
+3. Create a course-specific temporary directory outside the web root.
+4. Use `ansible.builtin.get_url` with certificate validation enabled and `checksum: "sha256:..."`.
+5. Use `copy` with `remote_src: true` for a normal file, or `unarchive` only when the manifest explicitly identifies an archive.
+6. Never execute the downloaded content.
+7. Remove temporary content after successful placement; preserve failed content only according to the approved troubleshooting policy.
+8. Run twice and document any expected ephemeral temporary-directory behavior.
 
-Record source, version, filename, SHA-256, expected content, and destination. Stop when only MD5 or an untrusted mutable source is available.
+## Human review gate
 
-### 2. Implement the workflow
+The reviewer must confirm the artifact manifest, source, digest, expected contents, destination, and cleanup behavior before target execution.
 
-Validate variables, create a course-specific temporary directory, download with certificate validation, place with `copy` or extract with `unarchive`, and remove temporary content after success.
+## Checklist
 
-### 3. Review failure behavior
-
-Do not execute downloaded content or use `curl | bash`. Preserve failed content when policy requires troubleshooting evidence.
-
-### 4. Test convergence
-
-Run an invalid SHA-256 test without using MD5, restore the approved digest, then run twice.
-
-## Validation and evidence
-
-- SHA-256 used and MD5 absent from active implementation.
-- Downloaded content is not executable.
-- Cleanup and failure behavior recorded.
-
-## Completion evidence
-
-- FIPS-compatible artifact milestone committed.
+- [ ] Instructor supplied the artifact manifest.
+- [ ] Source, version, filename, and destination were reviewed.
+- [ ] SHA-256 digest was supplied; MD5 is absent.
+- [ ] Certificate validation remains enabled.
+- [ ] Artifact is non-executable.
+- [ ] Human review approved the workflow.
+- [ ] Successful cleanup was validated.
+- [ ] Checksum-failure behavior was tested or documented as deferred.
+- [ ] Second run has no unexplained final-state changes.
 
 ## Safe stopping point
 
-Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
+Stop after checksum validation, placement, cleanup, and second-run evidence are complete.
 
-## Continue to
+## Resume instructions
 
-`08-mariadb-data-and-application-integration.md`
+Re-open the approved artifact manifest, confirm no metadata changed, verify the target path, then continue to Module 8.

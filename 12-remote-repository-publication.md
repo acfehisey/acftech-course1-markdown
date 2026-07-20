@@ -1,7 +1,7 @@
 ---
 title: Module 12 - Remote Repository Publication and Baseline Release
 document_type: learner_module
-version: 1.0
+version: 1.1
 status: draft
 owner: ACFTECH
 module_number: 12
@@ -16,62 +16,71 @@ fips_enabled: true
 
 ## Purpose
 
-Perform a repository and history security review, publish `training/lamp-foundation`, complete authorized human review, merge it into `main`, and tag the reviewed stable baseline.
+Publish the reviewed course-development branch and merge it into the already-existing `main` branch created in Module 2.
 
-## Learning objectives
+## Required governance handoff
 
-- Review tracked, untracked, ignored, and historical content for prohibited data.
-- Create an approved empty remote repository without AI-generated credentials or governance decisions.
-- Publish and review the training branch.
-- Merge through the approved process into protected `main`.
-- Create and verify the Course 1 baseline tag.
+The repository owner must supply:
 
-## Governing safety boundaries
+- Provider and approved owner/group
+- Repository name and visibility
+- Authentication method
+- Default/protected branch requirements
+- Reviewer roles and approval count
+- Merge strategy
+- Tag creation permission
+- Review-request submission process
 
-- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
-- Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
-- Use only approved RHEL 9 development systems. Do not run course automation against production or pre-production.
-- Require human review before implementation, target execution, deployment, publication, or approval.
-- Keep SELinux enabled. Do not disable certificate validation, SSH host-key validation, or FIPS controls to make an exercise pass.
-- The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
-- Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
+Do not ask AI to decide these values.
+
+## Branch precondition
+
+Module 2 committed the initial starter baseline on `main` before creating `training/lamp-foundation`. Confirm:
+
+```bash
+git rev-parse main
+git merge-base --is-ancestor main training/lamp-foundation
+```
+
+Both commands must succeed before publication.
 
 ## Workflow
 
-### 1. Validate the final application
+1. Run the final application twice and record a clean second run.
+2. Review tracked, untracked, ignored, and historical content for prohibited data.
+3. Create an approved empty remote repository through the human-controlled process.
+4. Add the remote without embedded credentials and verify it.
+5. Push only `training/lamp-foundation` initially.
+6. Complete the authorized review and resolve findings on that branch.
+7. Open a merge request or pull request targeting the existing `main` branch.
+8. Merge with the supplied strategy and preserve `training/lamp-foundation`.
+9. Protect or confirm controls on `main`.
+10. Tag the reviewed `main` commit as `course-1-lamp-baseline-v1` when authorized.
 
-Run the playbook twice before publication and record a clean second run.
+## Human review gates
 
-### 2. Review current files and history
+- Publication readiness review before adding the remote
+- Remote repository governance review before push
+- Training-branch content review before merge
+- Tag approval before tag creation/push
 
-Confirm the real inventory was never committed. Search for credentials, private keys, AWS keys, environment identifiers, restricted data, and suspicious historical filenames.
+## Checklist
 
-### 3. Publish the training branch
-
-Add the reviewed remote without embedded credentials, verify access, and push only `training/lamp-foundation`.
-
-### 4. Complete human review and merge
-
-Resolve findings on the training branch, revalidate, open a review request targeting `main`, obtain required approvals, merge with the approved strategy, and preserve the training branch.
-
-### 5. Create the baseline tag
-
-Tag the reviewed `main` commit as `course-1-lamp-baseline-v1`, push only that tag, and verify local, remote, and tag references.
-
-## Validation and evidence
-
-- Repository ownership, visibility, default branch, and controls reviewed by authorized humans.
-- No prohibited content remains in current files or history.
-- `main`, `origin/main`, and the baseline tag identify the approved release commit.
-
-## Completion evidence
-
-- Published Course 1 baseline and publication record complete.
+- [ ] Repository governance handoff is complete.
+- [ ] `main` exists locally from Module 2.
+- [ ] Sensitive-data and history reviews are complete.
+- [ ] Remote URL contains no credentials.
+- [ ] Only the training branch was pushed initially.
+- [ ] Required reviewers approved the branch.
+- [ ] Merge targeted existing `main`.
+- [ ] Training branch was preserved.
+- [ ] Branch controls were reviewed.
+- [ ] Baseline tag points to approved `main`.
 
 ## Safe stopping point
 
-Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
+Stop only when local `main`, `origin/main`, and the approved tag match, and the working tree is clean.
 
-## Continue to
+## Resume instructions
 
-`13-final-assessment-and-course-closeout.md`
+Fetch branches and tags, switch to `main`, pull with `--ff-only`, verify remote references, then continue to Module 13.

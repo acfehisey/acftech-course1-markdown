@@ -66,3 +66,7 @@ Test an invalid identifier in an uncommitted change, restore it, then run the ap
 ## Safe stopping point
 
 Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
+
+## Required provisioning handoff
+
+This appendix cannot begin until the supplying owner provides the approved account class, region, principal, secret identifier handling rule, temporary authentication process, collection/SDK versions, authorization reference, and support path. The learner does not create IAM permissions or the secret as part of this appendix.

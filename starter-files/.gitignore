@@ -1,0 +1,23 @@
+# Real environment data
+inventory/development.ini
+.env
+.env.*
+
+# Secrets and credentials
+vault-password*
+.vault-password
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Ansible and logs
+*.retry
+*.log
+ansible.log
+
+# Editors and Python
+.vscode/settings.json
+__pycache__/
+*.swp
+*~

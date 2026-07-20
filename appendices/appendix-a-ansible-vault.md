@@ -66,3 +66,7 @@ Run syntax and two real executions. When authorized, rotate the password, expect
 ## Safe stopping point
 
 Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
+
+## Required instructor decision
+
+Before this appendix, the security owner must provide the approved vault-password storage/delivery method, recovery process, and rotation-authorizing role. Do not select a local storage mechanism solely from an AI recommendation.

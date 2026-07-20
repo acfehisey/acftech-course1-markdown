@@ -70,3 +70,12 @@ Learners with Windows Git skills need not relearn every Git operation on Linux, 
 ## Safe stopping point
 
 Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
+
+## Pre-publication synchronization requirement
+
+For Modules 2–11, when no remote repository exists, use one explicitly approved method:
+
+1. Keep the authoritative learner repository on RHEL 9 and use VS Code Remote; or
+2. Use an organization-approved secure file synchronization process that preserves hidden files, LF line endings, and ignored-file boundaries.
+
+A personal or temporary public Git remote is not an acceptable synchronization shortcut. Record the chosen pre-publication method in the prerequisite handoff.

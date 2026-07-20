@@ -1,0 +1,12 @@
+---
+- name: Deploy the Course 1 RHEL 9 LAMP training application
+  hosts: lamp_servers
+  gather_facts: true
+  become: false
+  vars_files:
+    - ../vars/lamp.yml
+
+  tasks:
+    - name: Confirm the playbook skeleton is loaded
+      ansible.builtin.debug:
+        msg: Course 1 playbook skeleton loaded; no target change is authorized yet.

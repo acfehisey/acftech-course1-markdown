@@ -71,3 +71,18 @@ Stop only when the working tree is clean or deliberately documented, target stat
 ## Continue to
 
 `11-refactoring-without-overengineering.md`
+
+
+## Checklist
+
+- [ ] Required inputs and approvals are available.
+- [ ] The proposed change was reviewed before implementation or execution.
+- [ ] Local validation completed.
+- [ ] Target changes, when applicable, were run only on the approved development system.
+- [ ] Second-run idempotence was checked when the module changes target state.
+- [ ] Validation evidence and milestone status are recorded.
+
+
+## Resume instructions
+
+Return to the learner repository, confirm the active branch and `git status`, review the latest module evidence, and resume at the first unchecked item.

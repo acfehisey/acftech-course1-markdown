@@ -1,11 +1,11 @@
 ---
 title: Module 2 - RHEL 9, VS Code, Git, and Codex Setup
 document_type: learner_module
-version: 1.0
+version: 1.1
 status: draft
 owner: ACFTECH
 module_number: 2
-estimated_active_time: 35-45 minutes
+estimated_active_time: 35-40 minutes
 operational_impact: local only
 training_operating_system: rhel_9
 ansible_control_environment: rhel_9
@@ -16,59 +16,145 @@ fips_enabled: true
 
 ## Purpose
 
-Create an empty local repository on the approved RHEL 9 control environment and establish the minimum structure for the course. No starter repository is cloned and no remote is added.
+Create the separate learner lab repository from scratch and copy the complete initial configuration from this course package.
 
-## Learning objectives
+## Required inputs
 
-- Initialize a Git repository with `main` and create `training/lamp-foundation`.
-- Create a minimal Ansible repository structure and safe ignore rules.
-- Configure VS Code and Codex with a read-only initial boundary.
-- Create the first milestone commit.
+- Completed prerequisite handoff
+- Access to this course package’s `starter-files/` directory
+- Approved RHEL 9 control environment
 
-## Governing safety boundaries
+## 1. Create the learner repository on `main`
 
-- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
-- Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
-- Use only approved RHEL 9 development systems. Do not run course automation against production or pre-production.
-- Require human review before implementation, target execution, deployment, publication, or approval.
-- Keep SELinux enabled. Do not disable certificate validation, SSH host-key validation, or FIPS controls to make an exercise pass.
-- The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
-- Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
+```bash
+mkdir -p ~/work/training/rhel9-lamp-ansible-lab
+cd ~/work/training/rhel9-lamp-ansible-lab
+git init --initial-branch=main
+```
 
-## Workflow
+Do **not** create the training branch yet.
 
-### 1. Create the repository
+## 2. Copy the provided starter files
 
-Run `git init --initial-branch=main`, then `git switch -c training/lamp-foundation`. Create `AGENTS.md`, `.gitignore`, `.gitattributes`, `ansible.cfg`, and the course directories.
+From the course-content package, copy the contents of `starter-files/` into the new repository root. Preserve hidden files and directory structure.
 
-### 2. Configure Ansible
+Example when the package is available at `~/course/acftech-course1-markdown`:
 
-Use the development example inventory and `become=False` in the minimal configuration. Real inventory remains untracked.
+```bash
+cp -a ~/course/acftech-course1-markdown/starter-files/. \
+  ~/work/training/rhel9-lamp-ansible-lab/
+```
 
-### 3. Bound Codex
+The resulting tree must include:
 
-Open only the repository. Instruct Codex to inspect without modifying files, connecting to targets, adding remotes, or generating credentials.
+```text
+AGENTS.md
+.gitignore
+.gitattributes
+README.md
+ansible.cfg
+requirements.yml
+inventory/development.ini.example
+playbooks/deploy_lamp.yml
+vars/lamp.yml
+templates/index.php.j2
+templates/app-config.php.j2
+docs/design.md
+docs/prompt-plan.md
+docs/validation.md
+docs/rollback.md
+```
 
-### 4. Commit the baseline
+Do not hand-create different versions of these files unless the course owner publishes a reviewed update.
 
-Review staged content and commit with `course: initialize empty RHEL 9 Ansible workspace`.
+## 3. Review every initial file
 
-## Validation and evidence
+```bash
+find . -maxdepth 3 -type f -print | sort
+git diff --no-index /dev/null AGENTS.md || true
+```
 
-- `git status` is clean.
-- No remote exists.
-- RHEL 9 and Ansible versions are recorded.
-- The example inventory is tracked and the real inventory is ignored.
+Confirm:
+
+- The example inventory contains placeholders only.
+- Real inventory is ignored.
+- `ansible.cfg` starts with `become = False` because no target-changing work is authorized yet.
+- The playbook skeleton uses `become: false` and performs only a debug task.
+- `requirements.yml` contains approved-value placeholders for Module 8.
+
+## 4. Validate the local baseline
+
+```bash
+ansible --version
+git status --short
+ansible-playbook \
+  --syntax-check \
+  -i inventory/development.ini.example \
+  playbooks/deploy_lamp.yml
+```
+
+No target connection is required.
+
+## 5. Human review gate: initial baseline
+
+Submit the file tree and staged diff through the review mechanism in the prerequisite handoff. Do not commit until the reviewer confirms that the supplied starter files were copied without unapproved changes.
+
+## 6. Commit the initial baseline on `main`
+
+```bash
+git add .
+git diff --staged --check
+git diff --staged
+git commit -m "course: initialize RHEL 9 Ansible workspace"
+```
+
+Confirm `main` now has a commit:
+
+```bash
+git branch --show-current
+git rev-parse main
+```
+
+## 7. Create the course-development branch
+
+```bash
+git switch -c training/lamp-foundation
+```
+
+This fixes the publication dependency: `main` exists before later review requests target it.
+
+## 8. Bound Codex
+
+Open only the learner repository. Ask Codex to inspect without modifying files, connecting to targets, adding remotes, generating credentials, staging, or committing.
+
+## Checklist
+
+- [ ] Learner repository was created separately from the course-content repository.
+- [ ] All files were copied from `starter-files/`.
+- [ ] Hidden files were preserved.
+- [ ] Syntax check passed.
+- [ ] Human review approved the initial baseline.
+- [ ] Initial commit exists on `main`.
+- [ ] `training/lamp-foundation` was created from the committed `main` baseline.
+- [ ] No remote exists.
 
 ## Completion evidence
 
-- Initial repository milestone exists.
-- Workspace can be resumed with minimal reorientation.
+- `git rev-parse main` succeeds.
+- `git log --all --oneline` shows the initial commit on both `main` and the new training branch.
+- Working tree is clean.
 
 ## Safe stopping point
 
-Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
+Stop after switching to `training/lamp-foundation` with a clean working tree.
 
-## Continue to
+## Resume instructions
 
-`03-effective-automation-prompts.md`
+```bash
+cd ~/work/training/rhel9-lamp-ansible-lab
+git status
+git branch --show-current
+git log --all --oneline --decorate -3
+```
+
+Continue to `03-effective-automation-prompts.md`.

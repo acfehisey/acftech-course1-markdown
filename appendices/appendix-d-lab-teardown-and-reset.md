@@ -71,3 +71,15 @@ Run the deployment playbook to recreate the lab, validate both pages, and run ag
 ## Safe stopping point
 
 Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
+
+## Defined teardown levels and confirmation
+
+- Level 1: remove managed site files, protected configuration, and training artifact; preserve database, packages, and services.
+- Level 2 (course default): Level 1 plus remove the training database and limited application user; preserve packages and service installation.
+- Level 3: Level 2 plus specifically approved package/service removal; requires separate system-owner authorization.
+
+The exact required confirmation phrase is:
+
+`REMOVE_APPROVED_COURSE1_LAB`
+
+The teardown playbook must fail before destructive tasks unless `confirm_lamp_teardown` exactly matches this phrase.
