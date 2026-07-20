@@ -16,11 +16,11 @@ fips_enabled: true
 
 ## Purpose
 
-Download one instructor-approved non-executable training artifact, validate it with SHA-256, place it safely, and clean temporary content.
+Download one learner-approved non-executable training artifact, validate it with SHA-256, place it safely, and clean temporary content.
 
 ## Required input: artifact manifest
 
-Do not select an artifact yourself. Obtain the completed artifact section of `instructor/course-inputs.example.yml` from the course owner. It must provide:
+Do not select an artifact yourself. Obtain the completed artifact section of `course-config/course-inputs.example.yml` from the learner. It must provide:
 
 - Name and purpose
 - Approved source or secure acquisition path
@@ -32,7 +32,7 @@ Do not select an artifact yourself. Obtain the completed artifact section of `in
 - Final destination
 - Approval reference
 
-Stop if the source provides only MD5 or if the digest cannot be independently approved.
+Stop if the source provides only MD5 or if the digest cannot be independently verified.
 
 ## Workflow
 
@@ -42,24 +42,28 @@ Stop if the source provides only MD5 or if the digest cannot be independently ap
 4. Use `ansible.builtin.get_url` with certificate validation enabled and `checksum: "sha256:..."`.
 5. Use `copy` with `remote_src: true` for a normal file, or `unarchive` only when the manifest explicitly identifies an archive.
 6. Never execute the downloaded content.
-7. Remove temporary content after successful placement; preserve failed content only according to the approved troubleshooting policy.
+7. Remove temporary content after successful placement; preserve failed content only according to the documented troubleshooting plan.
 8. Run twice and document any expected ephemeral temporary-directory behavior.
 
-## Human review gate
+## Learner self-review gate
 
 The reviewer must confirm the artifact manifest, source, digest, expected contents, destination, and cleanup behavior before target execution.
 
 ## Checklist
 
-- [ ] Instructor supplied the artifact manifest.
+- [ ] Learner supplied the artifact manifest.
 - [ ] Source, version, filename, and destination were reviewed.
 - [ ] SHA-256 digest was supplied; MD5 is absent.
 - [ ] Certificate validation remains enabled.
 - [ ] Artifact is non-executable.
-- [ ] Human review approved the workflow.
+- [ ] Learner self-review confirmed the workflow.
 - [ ] Successful cleanup was validated.
 - [ ] Checksum-failure behavior was tested or documented as deferred.
 - [ ] Second run has no unexplained final-state changes.
+
+## Completion evidence
+
+Record the artifact source, filename, SHA-256, expected content, first-run changes, cleanup result, and clean second run.
 
 ## Safe stopping point
 
@@ -67,4 +71,8 @@ Stop after checksum validation, placement, cleanup, and second-run evidence are 
 
 ## Resume instructions
 
-Re-open the approved artifact manifest, confirm no metadata changed, verify the target path, then continue to Module 8.
+Re-open the learner artifact record, confirm no metadata changed, verify the target path, then continue to Module 8.
+
+## Continue to
+
+`08-mariadb-data-and-application-integration.md`

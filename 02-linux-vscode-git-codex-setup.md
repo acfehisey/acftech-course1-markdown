@@ -1,11 +1,11 @@
 ---
 title: Module 2 - RHEL 9, VS Code, Git, and Codex Setup
 document_type: learner_module
-version: 1.1
+version: 2.0
 status: draft
 owner: ACFTECH
 module_number: 2
-estimated_active_time: 35-40 minutes
+estimated_active_time: 35-45 minutes
 operational_impact: local only
 training_operating_system: rhel_9
 ansible_control_environment: rhel_9
@@ -16,15 +16,34 @@ fips_enabled: true
 
 ## Purpose
 
-Create the separate learner lab repository from scratch and copy the complete initial configuration from this course package.
+Create the learner lab repository from scratch and copy the complete initial configuration from this course package.
 
-## Required inputs
+## 1. Confirm the control environment
 
-- Completed prerequisite handoff
-- Access to this course package’s `starter-files/` directory
-- Approved RHEL 9 control environment
+On RHEL 9:
 
-## 1. Create the learner repository on `main`
+```bash
+cat /etc/redhat-release
+git --version
+python3 --version
+ansible --version
+```
+
+When using Windows, Git and VS Code may run on Windows, but Ansible commands must run on the RHEL 9 control environment. Appendix C describes synchronization choices.
+
+## 2. Configure VS Code or another editor
+
+Open the course-content package and verify that hidden files are visible. When using VS Code:
+
+- Open the learner repository folder after it is created.
+- Enable Workspace Trust only for the course repository.
+- Use Source Control or Git Bash for Git operations.
+- Use a RHEL 9 terminal for Ansible operations.
+- Confirm the terminal environment before running commands.
+
+Codex is optional. When used, restrict it to the learner repository and begin with read-only inspection.
+
+## 3. Create the learner repository on `main`
 
 ```bash
 mkdir -p ~/work/training/rhel9-lamp-ansible-lab
@@ -32,20 +51,17 @@ cd ~/work/training/rhel9-lamp-ansible-lab
 git init --initial-branch=main
 ```
 
-Do **not** create the training branch yet.
+Do not create the training branch yet.
 
-## 2. Copy the provided starter files
+## 4. Copy the provided starter files
 
-From the course-content package, copy the contents of `starter-files/` into the new repository root. Preserve hidden files and directory structure.
-
-Example when the package is available at `~/course/acftech-course1-markdown`:
+Copy the contents of `starter-files/` into the repository root, preserving hidden files:
 
 ```bash
-cp -a ~/course/acftech-course1-markdown/starter-files/. \
-  ~/work/training/rhel9-lamp-ansible-lab/
+cp -a ~/course/acftech-course1-markdown/starter-files/.   ~/work/training/rhel9-lamp-ansible-lab/
 ```
 
-The resulting tree must include:
+Expected tree:
 
 ```text
 AGENTS.md
@@ -65,96 +81,63 @@ docs/validation.md
 docs/rollback.md
 ```
 
-Do not hand-create different versions of these files unless the course owner publishes a reviewed update.
-
-## 3. Review every initial file
+## 5. Review and stage the initial baseline
 
 ```bash
 find . -maxdepth 3 -type f -print | sort
-git diff --no-index /dev/null AGENTS.md || true
+git status --short
+git add .
+git diff --staged --check
+git diff --staged
 ```
 
-Confirm:
+Self-review the staged diff before committing. Confirm that the example inventory contains placeholders only, real inventory is ignored, `become` is disabled, and no secret is present.
 
-- The example inventory contains placeholders only.
-- Real inventory is ignored.
-- `ansible.cfg` starts with `become = False` because no target-changing work is authorized yet.
-- The playbook skeleton uses `become: false` and performs only a debug task.
-- `requirements.yml` contains approved-value placeholders for Module 8.
-
-## 4. Validate the local baseline
+## 6. Validate locally
 
 ```bash
-ansible --version
-git status --short
-ansible-playbook \
-  --syntax-check \
-  -i inventory/development.ini.example \
-  playbooks/deploy_lamp.yml
+ansible-playbook   --syntax-check   -i inventory/development.ini.example   playbooks/deploy_lamp.yml
 ```
 
 No target connection is required.
 
-## 5. Human review gate: initial baseline
-
-Submit the file tree and staged diff through the review mechanism in the prerequisite handoff. Do not commit until the reviewer confirms that the supplied starter files were copied without unapproved changes.
-
-## 6. Commit the initial baseline on `main`
+## 7. Commit `main`, then create the training branch
 
 ```bash
-git add .
-git diff --staged --check
-git diff --staged
 git commit -m "course: initialize RHEL 9 Ansible workspace"
-```
-
-Confirm `main` now has a commit:
-
-```bash
-git branch --show-current
-git rev-parse main
-```
-
-## 7. Create the course-development branch
-
-```bash
 git switch -c training/lamp-foundation
 ```
 
-This fixes the publication dependency: `main` exists before later review requests target it.
+Confirm:
 
-## 8. Bound Codex
-
-Open only the learner repository. Ask Codex to inspect without modifying files, connecting to targets, adding remotes, generating credentials, staging, or committing.
+```bash
+git rev-parse main
+git merge-base --is-ancestor main training/lamp-foundation
+git status
+```
 
 ## Checklist
 
-- [ ] Learner repository was created separately from the course-content repository.
-- [ ] All files were copied from `starter-files/`.
-- [ ] Hidden files were preserved.
-- [ ] Syntax check passed.
-- [ ] Human review approved the initial baseline.
-- [ ] Initial commit exists on `main`.
-- [ ] `training/lamp-foundation` was created from the committed `main` baseline.
-- [ ] No remote exists.
+- [ ] RHEL 9, Git, Python, and Ansible readiness checks passed.
+- [ ] Editor and terminal roles are clear.
+- [ ] All starter files were copied with hidden files preserved.
+- [ ] The staged diff was reviewed before commit.
+- [ ] The initial commit exists on `main`.
+- [ ] `training/lamp-foundation` was created from that commit.
+- [ ] The working tree is clean.
 
 ## Completion evidence
 
-- `git rev-parse main` succeeds.
-- `git log --all --oneline` shows the initial commit on both `main` and the new training branch.
-- Working tree is clean.
+The commit graph shows one initial commit reachable from both `main` and `training/lamp-foundation`, with the training branch checked out.
 
 ## Safe stopping point
 
-Stop after switching to `training/lamp-foundation` with a clean working tree.
+Stop with a clean working tree on `training/lamp-foundation`.
 
 ## Resume instructions
 
-```bash
-cd ~/work/training/rhel9-lamp-ansible-lab
-git status
-git branch --show-current
-git log --all --oneline --decorate -3
-```
+Open the learner repository and run `git status`, `git branch --show-current`, and `git log -3 --oneline --decorate`.
 
-Continue to `03-effective-automation-prompts.md`.
+## Continue to
+
+`03-effective-automation-prompts.md`

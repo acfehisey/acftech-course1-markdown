@@ -1,12 +1,12 @@
 ---
 title: Module 12 - Remote Repository Publication and Baseline Release
 document_type: learner_module
-version: 1.1
+version: 2.0
 status: draft
 owner: ACFTECH
 module_number: 12
-estimated_active_time: 35-50 minutes
-operational_impact: local and approved remote repository change
+estimated_active_time: 35-55 minutes
+operational_impact: local and optional remote repository change
 training_operating_system: rhel_9
 ansible_control_environment: rhel_9
 fips_enabled: true
@@ -16,71 +16,85 @@ fips_enabled: true
 
 ## Purpose
 
-Publish the reviewed course-development branch and merge it into the already-existing `main` branch created in Module 2.
-
-## Required governance handoff
-
-The repository owner must supply:
-
-- Provider and approved owner/group
-- Repository name and visibility
-- Authentication method
-- Default/protected branch requirements
-- Reviewer roles and approval count
-- Merge strategy
-- Tag creation permission
-- Review-request submission process
-
-Do not ask AI to decide these values.
+Optionally publish the learner repository and establish `main` as the stable Course 1 baseline. A local-only completion path is valid when no remote is available.
 
 ## Branch precondition
-
-Module 2 committed the initial starter baseline on `main` before creating `training/lamp-foundation`. Confirm:
 
 ```bash
 git rev-parse main
 git merge-base --is-ancestor main training/lamp-foundation
 ```
 
-Both commands must succeed before publication.
+Both commands must succeed.
 
-## Workflow
+## 1. Complete publication readiness review
 
-1. Run the final application twice and record a clean second run.
-2. Review tracked, untracked, ignored, and historical content for prohibited data.
-3. Create an approved empty remote repository through the human-controlled process.
-4. Add the remote without embedded credentials and verify it.
-5. Push only `training/lamp-foundation` initially.
-6. Complete the authorized review and resolve findings on that branch.
-7. Open a merge request or pull request targeting the existing `main` branch.
-8. Merge with the supplied strategy and preserve `training/lamp-foundation`.
-9. Protect or confirm controls on `main`.
-10. Tag the reviewed `main` commit as `course-1-lamp-baseline-v1` when authorized.
+Run the playbook twice, confirm a clean second run, review tracked/untracked/ignored files, and search current files and history for secrets, private inventory, keys, tokens, and restricted data.
 
-## Human review gates
+## 2. Choose a path
 
-- Publication readiness review before adding the remote
-- Remote repository governance review before push
-- Training-branch content review before merge
-- Tag approval before tag creation/push
+### Path A - Local-only baseline
+
+Merge locally and tag:
+
+```bash
+git switch main
+git merge --no-ff training/lamp-foundation
+git tag -a course-1-lamp-baseline-v1 -m "Course 1 RHEL 9 LAMP Ansible baseline"
+```
+
+### Path B - Remote publication
+
+Create an empty remote under the learner's control. Add it without embedded credentials.
+
+Push `main` first so the remote target branch exists:
+
+```bash
+git remote add origin REMOTE_URL
+git push --set-upstream origin main
+```
+
+Then push the training branch:
+
+```bash
+git switch training/lamp-foundation
+git push --set-upstream origin training/lamp-foundation
+```
+
+Review the remote diff. Open a pull request or merge request targeting `main`, or merge locally and push `main` when the repository is personally controlled and no review workflow is available. Preserve `training/lamp-foundation`.
+
+Tag the final reviewed `main` commit and push only that tag:
+
+```bash
+git switch main
+git pull --ff-only
+git tag -a course-1-lamp-baseline-v1 -m "Course 1 RHEL 9 LAMP Ansible baseline"
+git push origin course-1-lamp-baseline-v1
+```
 
 ## Checklist
 
-- [ ] Repository governance handoff is complete.
-- [ ] `main` exists locally from Module 2.
+- [ ] Local `main` exists from Module 2.
 - [ ] Sensitive-data and history reviews are complete.
-- [ ] Remote URL contains no credentials.
-- [ ] Only the training branch was pushed initially.
-- [ ] Required reviewers approved the branch.
-- [ ] Merge targeted existing `main`.
-- [ ] Training branch was preserved.
-- [ ] Branch controls were reviewed.
-- [ ] Baseline tag points to approved `main`.
+- [ ] I selected local-only or remote publication.
+- [ ] For remote publication, `main` was pushed before the training branch.
+- [ ] The reviewed training changes were merged into `main`.
+- [ ] `training/lamp-foundation` was preserved.
+- [ ] The baseline tag points to the final `main` commit.
+- [ ] The working tree is clean.
+
+## Completion evidence
+
+Record the selected path, final `main` commit, tag commit, sensitive-data review result, and remote references when applicable.
 
 ## Safe stopping point
 
-Stop only when local `main`, `origin/main`, and the approved tag match, and the working tree is clean.
+Stop when local `main` and the baseline tag match. For Path B, also require `origin/main` to match.
 
 ## Resume instructions
 
-Fetch branches and tags, switch to `main`, pull with `--ff-only`, verify remote references, then continue to Module 13.
+Fetch branches and tags when a remote exists, switch to `main`, and verify the baseline references.
+
+## Continue to
+
+`13-final-assessment-and-course-closeout.md`

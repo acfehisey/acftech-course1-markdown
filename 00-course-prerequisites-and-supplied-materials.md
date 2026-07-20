@@ -1,75 +1,144 @@
 ---
-title: Course Prerequisites and Externally Supplied Materials
-document_type: prerequisite_handoff
-version: 1.0
+title: Course Prerequisites and Learner Configuration
+document_type: prerequisite_readiness
+version: 2.0
 status: draft
 owner: ACFTECH
-estimated_active_time: 20-30 minutes
+estimated_active_time: 25-40 minutes
 ---
 
-# Course Prerequisites and Externally Supplied Materials
+# Course Prerequisites and Learner Configuration
 
 ## Purpose
 
-Complete this handoff before Module 1. The learner must not invent infrastructure values, package approvals, collection versions, artifacts, credentials, reviewer assignments, or repository governance.
+Complete this readiness check before Module 1. This is a self-paced study course. No instructor, course coordinator, or organizational approval is required to plan, test, or execute module work in the learner's own development space.
 
-## Supplied-materials checklist
+The learner is responsible for confirming that the selected systems are safe for training and that no production, shared, regulated, or restricted resources are used.
 
-| Item | Supplying role | Learner acquisition path | Readiness evidence |
-|---|---|---|---|
-| FIPS-enabled RHEL 9 control host | Training administrator | Approved training portal or service request | `cat /etc/redhat-release`; `fips-mode-setup --check` or approved equivalent |
-| FIPS-enabled RHEL 9 target host | Training administrator | Approved training portal or service request | Target identifier, environment classification, FIPS verification |
-| SSH method and host-key process | Training administrator | Connection handoff | Successful approved SSH/Ansible ping |
-| Privilege-escalation boundary | System owner | Access handoff | Approved `become` method and allowed command scope |
-| Real inventory values | Training administrator | Secure handoff; never AI or Git | Local ignored `inventory/development.ini` |
-| Approved LAMP package list | Course owner | Course release manifest | Package names and approval reference |
-| Ansible Core range | Course owner | Course release manifest | Supported version range |
-| MariaDB collection and version | Course owner | Course release manifest | Namespace, exact version, source |
-| Target Python DB package | Course owner | Course release manifest | RHEL package name |
-| Module 7 artifact manifest | Course owner | `instructor/course-inputs.example.yml` replaced through approved handoff | URL/source, version, filename, SHA-256, destination, expected contents |
-| Runtime database password process | Security/system owner | Approved secret-delivery process | Source type and learner instructions; no value in Git or AI |
-| MariaDB administrative access method | System owner | Target handoff | Approved Unix socket or other approved method |
-| Human reviewer assignments | Course coordinator | LMS, ticket, or review workflow | Reviewer role and submission location |
-| Remote repository governance | Repository owner | Module 12 handoff | Provider, owner/group, visibility, auth, reviewers, merge strategy, tag permission |
-| Assessment rubric and threshold | Course owner | This package, Module 13 | 100-point rubric, 80-point threshold, mandatory safety gates |
-| Support/escalation contact | Course coordinator | Course landing page | Role or queue, not personal data unless approved |
+## Supported workstation patterns
 
-## Course release manifest
+Use either:
 
-The course owner must create a controlled copy of:
+1. A RHEL 9 computer that meets the minimum requirements and serves as the Ansible control environment.
+2. A Windows computer with Git and VS Code, plus access to a RHEL 9 remote system that serves as the Ansible control environment.
 
-`instructor/course-inputs.example.yml`
+WSL2 is not a supported path for this course.
 
-and provide approved values through the authorized course-delivery channel. The controlled file may remain outside the learner repository when it contains restricted identifiers.
+## Minimum lab systems
 
-## Required learner readiness checks
+The course needs:
 
-- [ ] I have an approved RHEL 9 control host.
-- [ ] I have an approved RHEL 9 development target.
-- [ ] Both systems are confirmed FIPS-enabled.
-- [ ] I know the approved SSH and host-key process.
-- [ ] I know when and how approved privilege escalation is enabled.
-- [ ] I have the package/dependency release manifest.
-- [ ] I have the Module 7 artifact manifest.
-- [ ] I know the runtime secret-delivery process.
-- [ ] I know where human reviews are submitted.
-- [ ] I know the support/escalation path.
+- One FIPS-enabled RHEL 9 Ansible control environment.
+- One FIPS-enabled RHEL 9 development target, which may be a separate virtual machine or another isolated development system.
+- Network and SSH connectivity from the control environment to the target.
+- A learner account with an approved local development privilege-escalation method for package and service tasks.
+- No production data, PII, PHI, credentials, or restricted system details.
 
-## Stop condition
+The learner may provision these systems personally in an authorized development account or local lab.
 
-Do not begin Module 2 until every item needed through Module 8 is supplied or explicitly marked as an instructor-led pause.
+## Minimum tool readiness
 
+Confirm on the RHEL 9 control environment:
 
-## Checklist
+```bash
+cat /etc/redhat-release
+fips-mode-setup --check || cat /proc/sys/crypto/fips_enabled
+git --version
+python3 --version
+ansible --version
+ansible-playbook --version
+```
 
-- [ ] Required inputs and approvals are available.
-- [ ] The proposed change was reviewed before implementation or execution.
-- [ ] Local validation completed.
-- [ ] Target changes, when applicable, were run only on the approved development system.
-- [ ] Second-run idempotence was checked when the module changes target state.
-- [ ] Validation evidence and milestone status are recorded.
+Recommended tools:
 
+- Git 2.x or later
+- Python 3 supported by RHEL 9
+- Ansible Core version selected in `course-config/course-inputs.yml`
+- `ansible-lint`, when available
+- VS Code on RHEL 9 or Windows
+- ChatGPT access
+- Codex access when available
+
+VS Code and Codex are helpful but not required to complete every exercise. Equivalent text editors and manual Git commands are acceptable.
+
+## Learner configuration file
+
+Copy:
+
+```text
+course-config/course-inputs.example.yml
+```
+
+to a private working copy named:
+
+```text
+course-config/course-inputs.yml
+```
+
+The private file is a learner planning record, not a secret store. Do not put passwords, tokens, private keys, or restricted identifiers in it. The course-content package provides recommended defaults; the learner records the values actually used in the lab.
+
+## Required readiness decisions
+
+Before Module 5, record:
+
+- Control and target system roles
+- SSH method
+- Development-only target confirmation
+- Privilege-escalation method
+- Package names
+- Supported Ansible Core range
+
+Before Module 7, record or create:
+
+- A harmless training artifact
+- Its source, filename, purpose, expected contents, and SHA-256 checksum
+
+Before Module 8, record:
+
+- Pinned MariaDB collection and version
+- Target Python database package
+- Database administrative access method
+- Password creation and temporary runtime-injection method
+
+Before Module 12, choose:
+
+- Remote Git provider and repository URL, or document that remote publication is skipped
+- Authentication method
+- Merge and tag approach for a personally controlled repository
+
+## Self-review model
+
+The learner performs the required human reviews:
+
+1. Review the plan before implementation.
+2. Review the complete diff before target execution.
+3. Confirm the target is development-only before check mode or a real run.
+4. Review validation evidence before committing.
+5. Review sensitive-data exposure before publication.
+
+A second reviewer is optional unless the learner's environment or repository imposes its own rules.
+
+## Readiness checklist
+
+- [ ] I have a RHEL 9 control environment.
+- [ ] I have an isolated RHEL 9 development target.
+- [ ] Both systems meet the course FIPS requirement.
+- [ ] SSH connectivity works.
+- [ ] I know the development privilege-escalation method.
+- [ ] Git, Python, and Ansible commands run on the control environment.
+- [ ] I have an editor and ChatGPT access.
+- [ ] I copied and reviewed the learner configuration template.
+- [ ] I will not use production, shared, or restricted resources.
+- [ ] I understand that I am responsible for the module review gates.
+
+## Completion evidence
+
+Record the tool versions and lab readiness decisions in a local note. Do not record secrets or private target details in the course-content repository.
+
+## Safe stopping point
+
+Stop when the lab systems and minimum tools are ready. A learner repository does not exist yet, so no Git repository check is required here.
 
 ## Resume instructions
 
-Return to the learner repository, confirm the active branch and `git status`, review the latest module evidence, and resume at the first unchecked item.
+Reopen this document, complete the first unchecked readiness item, and then continue to `00-course-overview.md`.

@@ -43,15 +43,15 @@ git check-ignore -v inventory/development.ini
 git status --short
 ```
 
-## 2. Enable approved privilege escalation
+## 2. Enable learner-selected development privilege escalation
 
-Module 2 intentionally used `become=False` while no target changes were authorized. For this module, enable escalation using **one** approved method from the handoff:
+Module 2 intentionally used `become=False` while no target changes were authorized. For this module, enable escalation using **one** learner-recorded method from the readiness configuration:
 
-- Inventory variables such as `ansible_become=true` and the approved method, or
+- Inventory variables such as `ansible_become=true` and the learner-recorded method, or
 - Play-level `become: true`, or
-- An approved execution wrapper.
+- A learner-controlled execution wrapper.
 
-Do not store a become password in inventory, Git, or AI prompts. Do not globally enable escalation without the approved scope.
+Do not store a become password in inventory, Git, or AI prompts. Do not globally enable escalation without the recorded development scope.
 
 ## 3. Verify connectivity before changes
 
@@ -60,19 +60,19 @@ ansible lamp_servers -i inventory/development.ini -m ansible.builtin.ping
 ansible lamp_servers -i inventory/development.ini -m ansible.builtin.setup -a 'filter=ansible_distribution*'
 ```
 
-Confirm the target is RHEL 9 and the approved development host.
+Confirm the target is RHEL 9 and the isolated development host.
 
-## 4. Use the supplied package list
+## 4. Use the learner-configured package list
 
-Populate `lamp_packages` from the controlled course release manifest. Learners must not ask AI to select organization-approved packages.
+Populate `lamp_packages` from the learner configuration file. Learners must not ask AI to select packages for the learner-controlled RHEL 9 development lab.
 
 Use `ansible.builtin.dnf` with `state: present`, not `latest`.
 
 Manage Apache and MariaDB with separate `ansible.builtin.systemd_service` tasks. Define restart handlers only for future configuration changes; do not notify them for package presence or PHP source changes.
 
-## 5. Human review gate: first target change
+## 5. Learner self-review gate: first target change
 
-Submit:
+Review:
 
 - Sanitized inventory structure
 - Package and service variable diff
@@ -92,10 +92,14 @@ Run syntax, lint when available, check mode, real execution, and an identical se
 - [ ] Real inventory is ignored and untracked.
 - [ ] Approved privilege escalation is enabled only for the authorized scope.
 - [ ] Target identity and RHEL 9 version were confirmed.
-- [ ] Human review approved the first target change.
+- [ ] Learner self-review confirmed the first target change.
 - [ ] First run completed.
 - [ ] Second run has no unexplained changes.
 - [ ] No handler ran unnecessarily.
+
+## Completion evidence
+
+Record the reviewed diff, check-mode result, first run, second run, package and service state, and any justified changed tasks.
 
 ## Safe stopping point
 
@@ -104,3 +108,7 @@ Stop after the second run is clean and validation evidence is recorded.
 ## Resume instructions
 
 Confirm branch, clean working tree, ignored inventory, target identity, and the approved privilege method before continuing to Module 6.
+
+## Continue to
+
+`06-variables-templates-and-secret-boundaries.md`

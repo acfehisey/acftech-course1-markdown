@@ -18,6 +18,10 @@ fips_enabled: true
 
 Create a separate, explicitly confirmed teardown playbook that removes only the Course 1 application, database, user, and artifact state, then proves the lab can be rebuilt.
 
+## Before you begin
+
+Select the teardown level before writing or running tasks. Level 1 removes application files only. Level 2 also removes the training database and application user and is the course default. Level 3 additionally removes packages and requires extra caution. The exact confirmation phrase is `REMOVE_APPROVED_COURSE1_LAB`.
+
 ## Learning objectives
 
 - Choose and document a teardown level.
@@ -30,8 +34,8 @@ Create a separate, explicitly confirmed teardown playbook that removes only the 
 
 - Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
 - Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
-- Use only approved RHEL 9 development systems. Do not run course automation against production or pre-production.
-- Require human review before implementation, target execution, deployment, publication, or approval.
+- Use only learner-confirmed, isolated RHEL 9 development systems. Do not run course automation against production or pre-production.
+- Require learner self-review before implementation, target execution, deployment, or publication.
 - Keep SELinux enabled. Do not disable certificate validation, SSH host-key validation, or FIPS controls to make an exercise pass.
 - The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
 - Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
@@ -48,11 +52,11 @@ Use `playbooks/teardown_lamp.yml`; do not add a destroy switch to the deployment
 
 ### 3. Validate destructive scope
 
-Assert RHEL 9, approved identifiers, expected paths, teardown level, and the exact confirmation phrase. Do not recursively remove shared directories.
+Assert RHEL 9, documented training identifiers, expected paths, teardown level, and the exact confirmation phrase. Do not recursively remove shared directories.
 
 ### 4. Execute twice
 
-Run without confirmation to prove a safe block, review check mode, perform the approved teardown, and run again to prove no repeated change.
+Run without confirmation to prove a safe block, review check mode, perform the reviewed teardown, and run again to prove no repeated change.
 
 ### 5. Rebuild twice
 
@@ -72,11 +76,11 @@ Run the deployment playbook to recreate the lab, validate both pages, and run ag
 
 Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
 
-## Defined teardown levels and confirmation
+## Reference details: teardown levels and confirmation
 
 - Level 1: remove managed site files, protected configuration, and training artifact; preserve database, packages, and services.
 - Level 2 (course default): Level 1 plus remove the training database and limited application user; preserve packages and service installation.
-- Level 3: Level 2 plus specifically approved package/service removal; requires separate system-owner authorization.
+- Level 3: Level 2 plus explicitly selected package/service removal; use only on a disposable learner-controlled lab.
 
 The exact required confirmation phrase is:
 

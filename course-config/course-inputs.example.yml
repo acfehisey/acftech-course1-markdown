@@ -1,0 +1,77 @@
+---
+# Self-paced learner configuration template. Do not put real secrets here.
+course_release_id: COURSE_RELEASE_ID
+
+lab:
+  workstation_pattern: rhel9_local_or_windows_with_remote_rhel9
+  control_environment_description: LEARNER_DESCRIPTION
+  target_environment_description: ISOLATED_DEVELOPMENT_TARGET
+  target_environment_class: development
+  fips_verification_command: fips-mode-setup --check
+  ssh_method: LEARNER_SELECTED_METHOD
+  host_key_process: VERIFY_AND_ACCEPT_EXPECTED_HOST_KEY
+  privilege_escalation_method: sudo_become
+  privilege_escalation_scope: development_target_package_service_and_file_tasks
+
+tools:
+  git_minimum: "2.x"
+  ansible_core_supported_range: LEARNER_SELECTED_SUPPORTED_RANGE
+  ansible_lint_required: false
+  vscode_required: false
+  chatgpt_required: true
+  codex_required: false
+
+software:
+  rhel_packages:
+    - httpd
+    - php
+    - php-mysqlnd
+    - mariadb-server
+    - python3-PyMySQL
+  mysql_collection_name: community.mysql
+  mysql_collection_version: LEARNER_PINNED_EXACT_VERSION
+  mysql_collection_source: ansible_galaxy_or_approved_mirror
+
+artifact:
+  approval_reference: learner_created_harmless_training_artifact
+  name: course1-training-artifact
+  purpose: demonstrate_sha256_download_placement_and_cleanup
+  source: LEARNER_CONTROLLED_SOURCE_OR_LOCAL_HTTP_SERVER
+  version: "1"
+  filename: course1-training-artifact.txt
+  checksum_algorithm: sha256
+  checksum: LEARNER_CALCULATED_64_HEX_SHA256
+  archive: false
+  expected_contents:
+    - harmless_non_executable_training_text
+  destination: /opt/acftech/course1/course1-training-artifact.txt
+
+secrets:
+  password_creation_owner: learner
+  password_rotation_owner: learner
+  minimum_password_policy_reference: learner_lab_strong_unique_password
+  runtime_source_type: temporary_environment_or_prompted_extra_vars_file_outside_git
+  runtime_instructions: LEARNER_DOCUMENTED_LOCAL_PROCESS
+  database_admin_access_method: local_unix_socket
+  never_store_secret_in_this_file: true
+
+review:
+  model: learner_self_review
+  plan_review_required: true
+  diff_review_required: true
+  development_target_confirmation_required: true
+  second_reviewer_optional: true
+  assessment_evaluator_role: learner_self_assessment_or_optional_peer
+
+repository:
+  publication_required: false
+  provider: OPTIONAL_PROVIDER
+  owner_or_group: OPTIONAL_OWNER
+  repository_name: OPTIONAL_NAME
+  remote_url_or_construction_rule: OPTIONAL_URL_OR_RULE
+  visibility: learner_selected
+  authentication_method: LEARNER_SELECTED_METHOD
+  default_branch: main
+  required_approvals: 0
+  merge_strategy: merge_commit_or_fast_forward
+  tag_permission_role: learner_repository_owner

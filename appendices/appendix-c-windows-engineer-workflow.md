@@ -16,7 +16,11 @@ fips_enabled: true
 
 ## Purpose
 
-Support engineers who use Git on a Windows workstation through VS Code, Git Bash, or another approved Git installation while keeping Ansible execution on the approved RHEL 9 control environment. WSL2 remains unsupported.
+Support engineers who use Git on a Windows workstation through VS Code, Git Bash, or another available Git installation while keeping Ansible execution on the RHEL 9 control environment. WSL2 remains unsupported.
+
+## Before you begin
+
+For Modules 2-11, choose one authoritative working tree before a remote exists: either keep the repository on RHEL 9 and edit remotely, or keep it on Windows and use an explicit secure synchronization method such as `scp`, `sftp`, or `rsync` through an available secure client. Do not edit both copies independently.
 
 ## Learning objectives
 
@@ -29,8 +33,8 @@ Support engineers who use Git on a Windows workstation through VS Code, Git Bash
 
 - Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
 - Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
-- Use only approved RHEL 9 development systems. Do not run course automation against production or pre-production.
-- Require human review before implementation, target execution, deployment, publication, or approval.
+- Use only learner-confirmed, isolated RHEL 9 development systems. Do not run course automation against production or pre-production.
+- Require learner self-review before implementation, target execution, deployment, or publication.
 - Keep SELinux enabled. Do not disable certificate validation, SSH host-key validation, or FIPS controls to make an exercise pass.
 - The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
 - Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
@@ -71,11 +75,11 @@ Learners with Windows Git skills need not relearn every Git operation on Linux, 
 
 Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
 
-## Pre-publication synchronization requirement
+## Reference details: pre-publication synchronization
 
-For Modules 2–11, when no remote repository exists, use one explicitly approved method:
+For Modules 2–11, when no remote repository exists, use one explicit method:
 
 1. Keep the authoritative learner repository on RHEL 9 and use VS Code Remote; or
-2. Use an organization-approved secure file synchronization process that preserves hidden files, LF line endings, and ignored-file boundaries.
+2. Use an secure file synchronization process that preserves hidden files, LF line endings, and ignored-file boundaries.
 
 A personal or temporary public Git remote is not an acceptable synchronization shortcut. Record the chosen pre-publication method in the prerequisite handoff.

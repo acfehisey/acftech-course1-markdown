@@ -1,5 +1,4 @@
 ---
-collections:
-  # Replace from the approved course release manifest before Module 8.
-  - name: APPROVED_COLLECTION_NAMESPACE
-    version: APPROVED_EXACT_VERSION
+# Module 5 does not require external collections and may run while this list is empty.
+# Before Module 8, add the learner-selected, exact pinned MariaDB collection version.
+collections: []

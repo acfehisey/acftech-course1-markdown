@@ -5,7 +5,7 @@ version: 1.1
 status: draft
 owner: ACFTECH
 module_number: 13
-estimated_active_time: 50-70 minutes total
+estimated_active_time: 60-80 minutes total
 micro_phases:
   - 13A planning and implementation: 30-40 minutes
   - 13B execution, drift, and publication: 30-40 minutes
@@ -21,9 +21,9 @@ fips_enabled: true
 
 Assess the complete workflow by adding a second database-managed message to the existing table and displaying it on the about page.
 
-## Evaluator and submission
+## Self-assessment and optional peer review
 
-The prerequisite handoff identifies the evaluator role and review mechanism. The learner submits:
+The learner evaluates the work using the rubric below. Optional peer review may use:
 
 - Assessment branch
 - Sanitized plan and prompts
@@ -77,12 +77,13 @@ Safe stopping point: implementation diff is reviewed and no target execution has
 4. Drift only the about row, correct it once, and run again cleanly.
 5. Review sensitive data and Git diff.
 6. Commit and push only the assessment branch.
-7. Open the approved review request without automatically merging.
+7. Open the optional review request without automatically merging.
 8. Complete the closeout record.
 
 ## Course closeout record template
 
 ```markdown
+
 ## Course Closeout
 
 - Learner approved identifier:
@@ -94,7 +95,7 @@ Safe stopping point: implementation diff is reviewed and no target execution has
 - Assessment merged: yes/no/not applicable
 - Completion status: complete/incomplete
 - Completion date:
-- Evaluator role:
+- Evaluator role: learner self-assessment or optional peer
 ```
 
 ## Checklist
@@ -111,10 +112,18 @@ Safe stopping point: implementation diff is reviewed and no target execution has
 - [ ] Every mandatory safety gate passed.
 - [ ] Closeout record is complete.
 
+## Completion evidence
+
+A completed rubric, mandatory safety-gate record, sanitized assessment evidence, final branch or local commit, and a clean target state.
+
 ## Safe stopping point
 
-Stop after the branch is pushed, the review is submitted, the target is clean, and no temporary secret material remains.
+Stop after the branch is pushed, the self-assessment is completed, the target is clean, and no temporary secret material remains.
 
 ## Resume instructions
 
 Resume from the latest incomplete assessment phase and re-confirm branch, target, runtime secret source, and prior evidence before continuing.
+
+## Continue to
+
+Optional appendices or the next course built from `main` or `course-1-lamp-baseline-v1`.

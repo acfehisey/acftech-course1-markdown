@@ -19,7 +19,7 @@ The `starter-files/` directory contains every initial learner-repository file na
 
 - Core modules: `00` through `13`
 - Optional appendices: `appendices/appendix-a` through `appendix-d`
-- Instructor handoff template: `instructor/course-inputs.example.yml`
+- Learner handoff template: `course-config/course-inputs.example.yml`
 - Copy-ready learner baseline: `starter-files/`
 
 ## Supported environment
@@ -45,6 +45,6 @@ The `starter-files/` directory contains every initial learner-repository file na
 - Current ACF and HHS policy is authoritative.
 - Draft course standards remain non-authoritative until approved.
 - Never provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
-- Require the module’s named human review gate before implementation, target execution, publication, or approval.
+- Require the module’s named learner self-review gate before implementation, target execution, or publication.
 - Keep SELinux, certificate validation, SSH host-key validation, and FIPS controls enabled.
 - Use SHA-256 or another specifically approved FIPS-compatible algorithm; never use MD5.

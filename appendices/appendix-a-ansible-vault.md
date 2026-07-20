@@ -18,6 +18,10 @@ fips_enabled: true
 
 Replace the temporary runtime password process with a small Ansible Vault file while preserving the `lamp_database_password` variable contract.
 
+## Before you begin
+
+Choose a learner-controlled vault-password method before creating the vault. Keep the vault password outside the repository and decide whether encrypted vault files may be committed. The learner owns password creation and rotation in this development lab.
+
 ## Learning objectives
 
 - Keep non-secret variables readable.
@@ -29,8 +33,8 @@ Replace the temporary runtime password process with a small Ansible Vault file w
 
 - Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
 - Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
-- Use only approved RHEL 9 development systems. Do not run course automation against production or pre-production.
-- Require human review before implementation, target execution, deployment, publication, or approval.
+- Use only learner-confirmed, isolated RHEL 9 development systems. Do not run course automation against production or pre-production.
+- Require learner self-review before implementation, target execution, deployment, or publication.
 - Keep SELinux enabled. Do not disable certificate validation, SSH host-key validation, or FIPS controls to make an exercise pass.
 - The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
 - Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
@@ -67,6 +71,6 @@ Run syntax and two real executions. When authorized, rotate the password, expect
 
 Stop only when the working tree is clean or deliberately documented, target state is understood, no secret-bearing temporary material remains, and the required validation evidence has been recorded.
 
-## Required instructor decision
+## Reference details: vault decision
 
-Before this appendix, the security owner must provide the approved vault-password storage/delivery method, recovery process, and rotation-authorizing role. Do not select a local storage mechanism solely from an AI recommendation.
+Before this appendix, the learner must choose and document a vault-password storage method, recovery process, and rotation process. Do not select a storage mechanism solely from an AI recommendation.

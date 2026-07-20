@@ -3,7 +3,7 @@
 ## Required pre-course documents
 
 - `00-course-prerequisites-and-supplied-materials.md` - Infrastructure, dependency, artifact, secret, reviewer, repository, and assessment handoff
-- `instructor/course-inputs.example.yml` - Instructor-controlled release-input template
+- `course-config/course-inputs.example.yml` - Learner-controlled release-input template
 - `starter-files/` - Complete copy-ready initial learner repository baseline
 
 ## Core course
