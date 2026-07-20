@@ -31,7 +31,7 @@ This appendix is optional and requires a learner-controlled development AWS acco
 
 ## Governing safety boundaries
 
-- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
+- The mandatory course safety rules apply to every learner. ACF/HHS personnel must also follow current internal policy available through their normal access; other learners follow their own applicable policy.
 - Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
 - Use only learner-confirmed, isolated RHEL 9 development systems. Do not run course automation against production or pre-production.
 - Require learner self-review before implementation, target execution, deployment, or publication.
@@ -51,7 +51,7 @@ The secret and IAM permission must already exist. No production account, broad s
 
 ### 3. Implement the lookup
 
-Retrieve on localhost with an documented lookup, `run_once`, `delegate_to: localhost`, and `no_log`. Disable or review fact caching.
+Retrieve on localhost with a documented lookup, `run_once`, `delegate_to: localhost`, and `no_log`. Disable or review fact caching.
 
 ### 4. Validate failure and success
 

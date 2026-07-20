@@ -1,7 +1,7 @@
 ---
 title: Module 5 - Packages, Services, and Handlers
 document_type: learner_module
-version: 1.1
+version: 2.0
 status: draft
 owner: ACFTECH
 module_number: 5
@@ -16,42 +16,73 @@ fips_enabled: true
 
 ## Purpose
 
-Perform the first controlled target changes using the approved package list, real inventory, and privilege-escalation boundary supplied in the course handoff.
+Perform the first controlled target changes using the learner-selected package list, ignored real inventory, and learner-defined privilege-escalation boundary.
 
 ## Required inputs
 
-From `00-course-prerequisites-and-supplied-materials.md` and the controlled course-input manifest:
+From the ignored `course-config/course-inputs.yml` in the learner repository:
 
-- Approved LAMP package names
-- Approved RHEL 9 target and real inventory values
-- Approved SSH and host-key method
-- Approved `become` method and scope
-- Target-execution reviewer
+- RHEL 9 LAMP package names: `httpd`, `php`, `php-mysqlnd`, and `mariadb-server`
+- RHEL 9 development target and SSH method
+- Host-key verification approach
+- `become` method and scope
+
+The database Python package is intentionally deferred until Module 8.
+
+## Expected-state contract
+
+Required files changed:
+
+- `inventory/development.ini` — ignored and untracked
+- `vars/lamp.yml`
+- `playbooks/deploy_lamp.yml`
+- `docs/validation.md`
+
+Required variables:
+
+```yaml
+lamp_packages:
+  - httpd
+  - php
+  - php-mysqlnd
+  - mariadb-server
+lamp_services:
+  - httpd
+  - mariadb
+```
+
+Required target state:
+
+- Listed packages installed with `state: present`
+- `httpd` enabled and started
+- `mariadb` enabled and started
+- No configuration handler runs during ordinary package/service convergence
+
+Expected first run: package and service tasks may report `changed`.  
+Expected second run: no unexplained changes.
 
 ## 1. Create the real inventory
-
-Copy the tracked example:
 
 ```bash
 cp inventory/development.ini.example inventory/development.ini
 ```
 
-Replace placeholders only through the secure infrastructure handoff. Confirm Git ignores it:
+Replace placeholders with the learner's development values. Confirm it is ignored:
 
 ```bash
 git check-ignore -v inventory/development.ini
 git status --short
 ```
 
-## 2. Enable learner-selected development privilege escalation
+## 2. Enable learner-selected privilege escalation
 
-Module 2 intentionally used `become=False` while no target changes were authorized. For this module, enable escalation using **one** learner-recorded method from the readiness configuration:
+Module 2 used `become: false` while no target changes were performed. For this module, enable escalation with one learner-recorded method:
 
-- Inventory variables such as `ansible_become=true` and the learner-recorded method, or
+- Inventory variables such as `ansible_become=true`, or
 - Play-level `become: true`, or
 - A learner-controlled execution wrapper.
 
-Do not store a become password in inventory, Git, or AI prompts. Do not globally enable escalation without the recorded development scope.
+Do not store a become password in inventory, Git, the learner configuration, or AI prompts.
 
 ## 3. Verify connectivity before changes
 
@@ -60,46 +91,51 @@ ansible lamp_servers -i inventory/development.ini -m ansible.builtin.ping
 ansible lamp_servers -i inventory/development.ini -m ansible.builtin.setup -a 'filter=ansible_distribution*'
 ```
 
-Confirm the target is RHEL 9 and the isolated development host.
+Confirm the target is the isolated RHEL 9 development host.
 
-## 4. Use the learner-configured package list
-
-Populate `lamp_packages` from the learner configuration file. Learners must not ask AI to select packages for the learner-controlled RHEL 9 development lab.
+## 4. Implement packages and services
 
 Use `ansible.builtin.dnf` with `state: present`, not `latest`.
 
-Manage Apache and MariaDB with separate `ansible.builtin.systemd_service` tasks. Define restart handlers only for future configuration changes; do not notify them for package presence or PHP source changes.
+Use separate `ansible.builtin.systemd_service` tasks for `httpd` and `mariadb`. Define restart handlers only for later configuration changes; do not notify handlers for package presence or PHP source changes.
 
-## 5. Learner self-review gate: first target change
+## 5. Learner self-review gate
 
-Review:
+Before check mode or a real run, review:
 
-- Sanitized inventory structure
-- Package and service variable diff
-- Proposed tasks
-- Check-mode output summary
+- Active branch and complete diff
+- Ignored inventory status
+- Package and service variables
+- `become` scope
+- Target identity
 - Rollback plan
-
-Do not execute a real change until the named reviewer approves it.
 
 ## 6. Validate and execute
 
-Run syntax, lint when available, check mode, real execution, and an identical second run. Investigate every unexpected change.
+```bash
+git diff --check
+ansible-playbook --syntax-check -i inventory/development.ini.example playbooks/deploy_lamp.yml
+ansible-playbook --check --diff -i inventory/development.ini playbooks/deploy_lamp.yml
+ansible-playbook -i inventory/development.ini playbooks/deploy_lamp.yml
+ansible-playbook -i inventory/development.ini playbooks/deploy_lamp.yml
+```
+
+Investigate every unexpected change.
 
 ## Checklist
 
-- [ ] Approved package list was supplied.
+- [ ] Learner-selected package list matches the expected-state contract.
 - [ ] Real inventory is ignored and untracked.
-- [ ] Approved privilege escalation is enabled only for the authorized scope.
+- [ ] Privilege escalation is limited to the development target scope.
 - [ ] Target identity and RHEL 9 version were confirmed.
-- [ ] Learner self-review confirmed the first target change.
+- [ ] The complete diff was self-reviewed before target execution.
 - [ ] First run completed.
 - [ ] Second run has no unexplained changes.
 - [ ] No handler ran unnecessarily.
 
 ## Completion evidence
 
-Record the reviewed diff, check-mode result, first run, second run, package and service state, and any justified changed tasks.
+Record the reviewed diff, check-mode result, first run, second run, package and service state, and any justified changed tasks in `docs/validation.md`.
 
 ## Safe stopping point
 
@@ -107,7 +143,7 @@ Stop after the second run is clean and validation evidence is recorded.
 
 ## Resume instructions
 
-Confirm branch, clean working tree, ignored inventory, target identity, and the approved privilege method before continuing to Module 6.
+Confirm branch, working tree, ignored inventory, target identity, and privilege method before continuing.
 
 ## Continue to
 

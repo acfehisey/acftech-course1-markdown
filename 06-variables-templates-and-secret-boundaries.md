@@ -27,13 +27,35 @@ Separate non-secret configuration from the runtime secret contract and create th
 
 ## Governing safety boundaries
 
-- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
+- The mandatory course safety rules apply to every learner. ACF/HHS personnel must also follow current internal policy available through their normal access; other learners follow their own applicable policy.
 - Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
 - Use only learner-confirmed, isolated RHEL 9 development systems. Do not run course automation against production or pre-production.
 - Require learner self-review before implementation, target execution, deployment, or publication.
 - Keep SELinux enabled. Do not disable certificate validation, SSH host-key validation, or FIPS controls to make an exercise pass.
 - The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
 - Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
+
+
+## Expected-state contract
+
+Required files changed:
+
+- `vars/lamp.yml`
+- `playbooks/deploy_lamp.yml`
+- `templates/app-config.php.j2`
+- `templates/index.php.j2`
+- `docs/validation.md`
+
+Required paths and modes:
+
+- `/etc/acftech-lamp-lab` — `root:apache`, `0750`
+- `/etc/acftech-lamp-lab/app-config.php` — `root:apache`, `0640`
+- `/var/www/html/index.php` — `root:root`, `0644`
+
+Required secret contract: the variable name is `lamp_database_password`; no value is stored in tracked files. The Module 6 template may represent the unresolved value safely but must not attempt a database query yet.
+
+Expected first run: directories and templates may change.  
+Expected second run: no unexplained changes.
 
 ## Workflow
 

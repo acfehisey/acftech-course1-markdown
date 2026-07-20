@@ -9,7 +9,7 @@ estimated_active_time: 60-80 minutes total
 micro_phases:
   - 13A planning and implementation: 30-40 minutes
   - 13B execution, drift, and publication: 30-40 minutes
-operational_impact: development and approved remote branch change
+operational_impact: development change and optional remote branch publication
 training_operating_system: rhel_9
 ansible_control_environment: rhel_9
 fips_enabled: true
@@ -69,15 +69,17 @@ Failure of a mandatory gate means the assessment is incomplete regardless of num
 
 Safe stopping point: implementation diff is reviewed and no target execution has begun.
 
-## Phase 13B - Execute and publish
+## Phase 13B - Execute and close out
 
 1. Run check mode.
 2. Execute the first run and record expected changes.
 3. Run again with identical inputs and require no unexplained changes.
 4. Drift only the about row, correct it once, and run again cleanly.
 5. Review sensitive data and Git diff.
-6. Commit and push only the assessment branch.
-7. Open the optional review request without automatically merging.
+6. Commit the assessment branch.
+7. Complete the path selected in Module 12:
+   - **Local-only path:** record the assessment commit ID and keep the branch locally.
+   - **Remote path:** push only the assessment branch and optionally open a review request without automatically merging.
 8. Complete the closeout record.
 
 ## Course closeout record template
@@ -106,7 +108,7 @@ Safe stopping point: implementation diff is reviewed and no target execution has
 - [ ] No privilege expanded.
 - [ ] Second run has no unexplained changes.
 - [ ] Drift was corrected and followed by a clean run.
-- [ ] Assessment branch was pushed safely.
+- [ ] Local-only path: assessment commit ID was recorded; or remote path: assessment branch was pushed safely.
 - [ ] Rubric was completed.
 - [ ] Score is at least 80.
 - [ ] Every mandatory safety gate passed.
@@ -118,7 +120,7 @@ A completed rubric, mandatory safety-gate record, sanitized assessment evidence,
 
 ## Safe stopping point
 
-Stop after the branch is pushed, the self-assessment is completed, the target is clean, and no temporary secret material remains.
+Stop after the assessment branch is committed, the selected local or remote closeout path is complete, the self-assessment is completed, the target is clean, and no temporary secret material remains.
 
 ## Resume instructions
 

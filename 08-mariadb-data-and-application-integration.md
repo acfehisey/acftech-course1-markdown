@@ -1,15 +1,15 @@
 ---
 title: Module 8 - MariaDB Data and PHP Integration
 document_type: learner_module
-version: 1.1
+version: 2.0
 status: draft
 owner: ACFTECH
 module_number: 8
 estimated_active_time: 65-95 minutes total
 micro_phases:
   - 8A dependency and secret readiness: 20-30 minutes
-  - 8B implementation and first run: 25-35 minutes
-  - 8C second run and drift validation: 20-30 minutes
+  - 8B plan, implement, and review: 25-35 minutes
+  - 8C execute, idempotence, and drift: 20-30 minutes
 operational_impact: development target change
 training_operating_system: rhel_9
 ansible_control_environment: rhel_9
@@ -20,93 +20,137 @@ fips_enabled: true
 
 ## Purpose
 
-Complete the database-backed application using supplied dependency self-reviews and an explicit runtime secret process.
+Complete the database-backed application using learner-selected pinned dependencies and a local runtime secret process that keeps the secret outside Git, AI, command arguments, and validation evidence.
 
-## Required inputs
+## Expected-state contract
 
-The learner/learner or development-lab owner must provide:
+Required dependency decisions:
 
-- Supported Ansible Core range
-- Approved collection namespace and exact version
-- Approved collection source
-- Approved target Python database package
-- Approved MariaDB administrative access method
-- Password creation owner
-- Secure password-delivery/injection instructions
-- Minimum password policy reference
-- Reviewer and execution checkpoint
+- Pin an exact `community.mysql` version compatible with the learner's Ansible Core version.
+- Install `python3-PyMySQL` on the RHEL 9 target in this module.
+- Use the local MariaDB Unix socket for administrative module access when available.
 
-Learners must not derive these organization decisions from AI output.
+Required data model:
+
+- Database: `acftech_lamp_lab`
+- Application user: `acftech_lamp_app`
+- User host: `localhost`
+- Table: `messages`
+- Columns:
+  - `message_key` varchar primary key
+  - `message_text` varchar or text, not null
+- Managed row:
+  - key: `welcome`
+  - value: `Hello World from MariaDB`
+- Application user privilege: `SELECT` only on `acftech_lamp_lab.*`
+
+Required files changed:
+
+- `requirements.yml`
+- `course-config/course-inputs.yml` — ignored learner record
+- `vars/lamp.yml`
+- `playbooks/deploy_lamp.yml`
+- `templates/app-config.php.j2`
+- `templates/index.php.j2`
+- `docs/validation.md`
+
+Required target paths remain:
+
+- `/etc/acftech-lamp-lab/app-config.php`
+- `/var/www/html/index.php`
+
+Expected first run: Python dependency, database, user, schema, row, protected config, and PHP page may change.  
+Expected second run: no unexplained changes.  
+Controlled row drift: exactly one row-management task corrects the value, followed by a clean run.
 
 ## Runtime secret contract
 
-The playbook consumes `lamp_database_password`. The course handoff must specify exactly how the value is made available at runtime without placing it:
+The playbook consumes `lamp_database_password`. The learner creates a strong unique lab password outside AI and stores it only through a temporary local runtime method outside Git.
 
-- In Git
-- In normal variables
-- On a command line
-- In shell history
-- In AI prompts
-- In validation evidence
+Acceptable core-course pattern:
 
-The handoff must also identify who creates and rotates the training credential. Appendices A and B provide alternative implementations after the core course.
+1. Create an ignored temporary variables file outside the repository or in an explicitly ignored location.
+2. Restrict it to the learner account.
+3. Load it with `--extra-vars @PATH_TO_IGNORED_FILE`.
+4. Delete it or secure it after the work session.
 
-## Phase 8A - Dependency and secret readiness
+Do not put the value in normal variables, shell history, command text, AI prompts, or validation evidence. Appendices A and B provide alternative sources.
 
-- Populate `requirements.yml` from the learner configuration file.
-- Install the pinned learner-selected collection through the recorded source.
-- Add the learner-selected RHEL Python database package to the package list.
-- Confirm the Ansible interpreter and package compatibility.
-- Validate the learner-recorded administrative Unix socket or other method.
-- Test only that the runtime secret source can supply the variable; do not print it.
-- Obtain implementation review self-review.
+## Phase 8A - Select and install dependencies
 
-Safe stopping point: dependencies are installed, the secret process is verified, and no database change has begun.
+1. Select and record the Ansible Core-compatible exact `community.mysql` version.
+2. Update `requirements.yml`.
+3. Install the collection from the recorded source.
+4. Add `python3-PyMySQL` to `lamp_packages` and run the package portion of the playbook.
+5. Confirm the target Python interpreter can import PyMySQL.
+6. Confirm local Unix-socket administrative access works without placing an administrative password in Git.
+7. Verify the runtime secret source can define `lamp_database_password` without printing it.
 
-## Phase 8B - Implement and execute
+Safe stopping point: dependencies and secret delivery are ready; no database objects have been created.
 
-- Create the database with a purpose-built module.
-- Create a localhost application user with only `SELECT` on the training database.
-- Create the `messages` table.
-- Manage the `welcome` row with accurate change reporting.
-- Render protected PHP configuration outside the document root with `no_log: true`.
-- Query MariaDB through PDO with generic errors and escaped output.
-- Run the first execution and validate `Hello World from MariaDB`.
+## Phase 8B - Plan, implement, and review
 
-Safe stopping point: first run passes and all changed tasks are understood.
+1. Document the database, user, privilege, table, and row plan.
+2. Self-review the plan against the expected-state contract.
+3. Implement without target execution:
+   - Database creation with a purpose-built module
+   - Localhost application user with `SELECT` only
+   - Table creation with an approved database module or parameterized query
+   - Query-before-insert/update row management for accurate changes
+   - Protected PHP configuration with `no_log: true`
+   - PDO query using a prepared statement
+   - HTML-escaped database output and generic public errors
+4. Run `git diff --check`, syntax check, and lint when available.
+5. Review the complete diff and confirm no secret, privilege expansion, shell SQL, or new database appears.
+6. Confirm the target is the isolated RHEL 9 development target.
 
-## Phase 8C - Idempotence and drift
+Safe stopping point: implementation is locally validated and self-reviewed; no database execution has begun.
 
-- Run again with identical inputs.
-- Compare task results individually.
-- Correct any repeated database-user, row, or template changes.
-- Drift only the training message through the learner-controlled local administrative process.
-- Confirm Ansible corrects it once.
-- Run again cleanly.
+## Phase 8C - Execute, verify idempotence, and test drift
+
+1. Run check mode with the temporary secret source.
+2. Run the first real execution.
+3. Confirm the page contains `Hello World from MariaDB`.
+4. Run again with identical inputs and investigate every repeated change.
+5. Change only the `welcome` row through the learner's local administrative process.
+6. Run the playbook and confirm one row-management task corrects it.
+7. Run again and require a clean result.
+
+## Validation commands
+
+```bash
+git diff --check
+ansible-galaxy collection install -r requirements.yml
+ansible-playbook --syntax-check -i inventory/development.ini.example playbooks/deploy_lamp.yml
+ansible-playbook --check --diff -i inventory/development.ini playbooks/deploy_lamp.yml --extra-vars @PATH_TO_IGNORED_SECRET_FILE
+ansible-playbook -i inventory/development.ini playbooks/deploy_lamp.yml --extra-vars @PATH_TO_IGNORED_SECRET_FILE
+```
+
+Repeat the final command with identical inputs for idempotence.
 
 ## Checklist
 
-- [ ] Dependency versions and sources were supplied and pinned.
-- [ ] Target Python package was supplied.
-- [ ] Administrative database access method was supplied.
-- [ ] Password owner and secure runtime-delivery process were supplied.
-- [ ] No password entered Git, AI, commands, or evidence.
-- [ ] Application user has only the documented minimum privileges.
+- [ ] Exact collection version was learner-selected, recorded, and installed.
+- [ ] `python3-PyMySQL` was added in Module 8, not Module 5.
+- [ ] Unix-socket or other learner-selected administrative access was verified.
+- [ ] Runtime password remained outside Git, AI, command text, and evidence.
+- [ ] Database, table, row, user, and privilege match the expected-state contract.
+- [ ] Complete implementation diff was reviewed before execution.
 - [ ] First run passed.
 - [ ] Second run has no unexplained changes.
 - [ ] Controlled row drift was corrected and followed by a clean run.
 
 ## Completion evidence
 
-Record pinned dependencies, secret-source method without the value, database privileges, first and second runs, controlled row-drift correction, and final application validation.
+Record pinned dependencies, secret-source method without the value, database identifiers, application privilege, first and second runs, drift correction, and final HTTP validation.
 
 ## Safe stopping point
 
-Stop after the application reads the expected MariaDB value, the second run is clean, and any drift exercise has converged.
+Stop after the application reads the expected MariaDB value, the second run is clean, the drift exercise has converged, and temporary secret material is secured or removed.
 
 ## Resume instructions
 
-Resume at the next incomplete phase. Reconfirm dependency versions, runtime secret availability, branch state, and the latest validation record before execution.
+Resume at the next incomplete phase. Reconfirm dependency versions, runtime secret availability, branch state, target identity, and the latest validation record.
 
 ## Continue to
 

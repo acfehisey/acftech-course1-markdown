@@ -1,6 +1,6 @@
 # ACFTECH Course 1: AI-Assisted Ansible Automation on RHEL 9
 
-Build, validate, refactor, publish, and extend a FIPS-enabled LAMP automation baseline.
+Build, validate, refactor, publish, and extend a FIPS-enabled LAMP automation baseline through self-paced study.
 
 ## Start here
 
@@ -10,16 +10,18 @@ Read in this order:
 
 1. `00-course-prerequisites-and-supplied-materials.md`
 2. `00-course-overview.md`
-3. Modules `01` through `13`
-4. Optional appendices
+3. `01-safe-ai-use.md`
+4. **Windows learners:** complete `appendices/appendix-c-windows-engineer-workflow.md` before Module 2.
+5. Modules `02` through `13`
+6. Other optional appendices
 
-The `starter-files/` directory contains every initial learner-repository file named by Module 2. Learners copy those files into their new lab repository; they do not clone this course-content repository as the lab.
+The `starter-files/` directory contains every initial learner-repository file named by Module 2. Copy those files into the new lab repository; do not use the course-content repository as the lab.
 
 ## Contents
 
 - Core modules: `00` through `13`
 - Optional appendices: `appendices/appendix-a` through `appendix-d`
-- Learner handoff template: `course-config/course-inputs.example.yml`
+- Learner configuration template: `course-config/course-inputs.example.yml`
 - Copy-ready learner baseline: `starter-files/`
 
 ## Supported environment
@@ -28,23 +30,27 @@ The `starter-files/` directory contains every initial learner-repository file na
 - The development target is RHEL 9.
 - Both systems are FIPS-enabled.
 - WSL2 is not supported.
-- Windows Git is supported when the tested commit is synchronized to the RHEL 9 control environment.
+- Windows Git is supported when Appendix C is completed before Module 2 and the tested commit is synchronized to RHEL 9.
 
 ## Repository sequence
 
 1. Module 2 creates the learner repository on `main`.
 2. The learner copies the provided starter files.
-3. The learner commits the initial baseline on `main`.
-4. The learner creates `training/lamp-foundation` from that commit.
-5. Modules 3–11 build and validate the project.
-6. Module 12 publishes the training branch, reviews it, and merges it into the already-existing `main` baseline.
-7. Module 13 uses an assessment branch from reviewed `main`.
+3. The learner creates the ignored local configuration at `course-config/course-inputs.yml`.
+4. The learner commits the initial baseline on `main`.
+5. The learner creates `training/lamp-foundation` from that commit.
+6. Modules 3–11 build and validate the project.
+7. Module 12 either records a local baseline or publishes `main` and the training branch.
+8. Module 13 uses an assessment branch from reviewed `main` and supports both local-only and remote completion.
 
-## Safety
+## Safety rules
 
-- Current ACF and HHS policy is authoritative.
-- Draft course standards remain non-authoritative until approved.
+The following are mandatory course rules for every learner:
+
 - Never provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
-- Require the module’s named learner self-review gate before implementation, target execution, or publication.
+- Use only learner-confirmed isolated development systems.
+- Review plans, diffs, target identity, and validation evidence before proceeding.
 - Keep SELinux, certificate validation, SSH host-key validation, and FIPS controls enabled.
-- Use SHA-256 or another specifically approved FIPS-compatible algorithm; never use MD5.
+- Use SHA-256 or another specifically justified FIPS-compatible algorithm; never use MD5.
+
+Learners working within ACF/HHS must also follow the current internal policies available to them. Learners outside ACF/HHS should follow their own applicable rules while preserving the mandatory course safety rules above.

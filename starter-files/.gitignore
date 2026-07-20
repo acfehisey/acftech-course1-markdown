@@ -1,3 +1,6 @@
+# Learner-local configuration
+course-config/course-inputs.yml
+
 # Real environment data
 inventory/development.ini
 .env

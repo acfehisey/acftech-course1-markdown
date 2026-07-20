@@ -29,7 +29,7 @@ python3 --version
 ansible --version
 ```
 
-When using Windows, Git and VS Code may run on Windows, but Ansible commands must run on the RHEL 9 control environment. Appendix C describes synchronization choices.
+When using Windows, complete Appendix C before continuing. Git and VS Code may run on Windows, but Ansible commands must run on the RHEL 9 control environment. Appendix C defines the authoritative working tree and pre-publication synchronization method.
 
 ## 2. Configure VS Code or another editor
 
@@ -79,9 +79,21 @@ docs/design.md
 docs/prompt-plan.md
 docs/validation.md
 docs/rollback.md
+course-config/course-inputs.example.yml
 ```
 
-## 5. Review and stage the initial baseline
+## 5. Create the ignored learner configuration
+
+From the new learner repository:
+
+```bash
+cp course-config/course-inputs.example.yml course-config/course-inputs.yml
+git check-ignore -v course-config/course-inputs.yml
+```
+
+Edit only non-secret learner selections. Keep real target identifiers and all secrets out of the file.
+
+## 6. Review and stage the initial baseline
 
 ```bash
 find . -maxdepth 3 -type f -print | sort
@@ -93,7 +105,7 @@ git diff --staged
 
 Self-review the staged diff before committing. Confirm that the example inventory contains placeholders only, real inventory is ignored, `become` is disabled, and no secret is present.
 
-## 6. Validate locally
+## 7. Validate locally
 
 ```bash
 ansible-playbook   --syntax-check   -i inventory/development.ini.example   playbooks/deploy_lamp.yml
@@ -101,7 +113,7 @@ ansible-playbook   --syntax-check   -i inventory/development.ini.example   playb
 
 No target connection is required.
 
-## 7. Commit `main`, then create the training branch
+## 8. Commit `main`, then create the training branch
 
 ```bash
 git commit -m "course: initialize RHEL 9 Ansible workspace"
@@ -121,6 +133,7 @@ git status
 - [ ] RHEL 9, Git, Python, and Ansible readiness checks passed.
 - [ ] Editor and terminal roles are clear.
 - [ ] All starter files were copied with hidden files preserved.
+- [ ] The ignored learner configuration was created and confirmed untracked.
 - [ ] The staged diff was reviewed before commit.
 - [ ] The initial commit exists on `main`.
 - [ ] `training/lamp-foundation` was created from that commit.

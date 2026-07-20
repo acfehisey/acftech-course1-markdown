@@ -27,7 +27,6 @@ software:
     - php
     - php-mysqlnd
     - mariadb-server
-    - python3-PyMySQL
   mysql_collection_name: community.mysql
   mysql_collection_version: LEARNER_PINNED_EXACT_VERSION
   mysql_collection_source: ansible_galaxy_or_approved_mirror
@@ -60,7 +59,7 @@ review:
   plan_review_required: true
   diff_review_required: true
   development_target_confirmation_required: true
-  second_reviewer_optional: true
+  optional_peer_review: true
   assessment_evaluator_role: learner_self_assessment_or_optional_peer
 
 repository:

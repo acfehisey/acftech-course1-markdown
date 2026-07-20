@@ -31,7 +31,7 @@ For Modules 2-11, choose one authoritative working tree before a remote exists: 
 
 ## Governing safety boundaries
 
-- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
+- The mandatory course safety rules apply to every learner. ACF/HHS personnel must also follow current internal policy available through their normal access; other learners follow their own applicable policy.
 - Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
 - Use only learner-confirmed, isolated RHEL 9 development systems. Do not run course automation against production or pre-production.
 - Require learner self-review before implementation, target execution, deployment, or publication.
@@ -80,6 +80,6 @@ Stop only when the working tree is clean or deliberately documented, target stat
 For Modules 2–11, when no remote repository exists, use one explicit method:
 
 1. Keep the authoritative learner repository on RHEL 9 and use VS Code Remote; or
-2. Use an secure file synchronization process that preserves hidden files, LF line endings, and ignored-file boundaries.
+2. Use a secure file synchronization process that preserves hidden files, LF line endings, and ignored-file boundaries.
 
-A personal or temporary public Git remote is not an acceptable synchronization shortcut. Record the chosen pre-publication method in the prerequisite handoff.
+A personal or temporary public Git remote is not an acceptable synchronization shortcut. Record the chosen pre-publication method in the prerequisite record.

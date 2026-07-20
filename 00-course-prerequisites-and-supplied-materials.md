@@ -1,7 +1,7 @@
 ---
 title: Course Prerequisites and Learner Configuration
 document_type: prerequisite_readiness
-version: 2.0
+version: 3.0
 status: draft
 owner: ACFTECH
 estimated_active_time: 25-40 minutes
@@ -11,30 +11,30 @@ estimated_active_time: 25-40 minutes
 
 ## Purpose
 
-Complete this readiness check before Module 1. This is a self-paced study course. No instructor, course coordinator, or organizational approval is required to plan, test, or execute module work in the learner's own development space.
+Complete this readiness check before Module 1. This is a self-paced study course. No instructor or organizational approval is required to plan, test, or execute module work in the learner's own isolated development space.
 
-The learner is responsible for confirming that the selected systems are safe for training and that no production, shared, regulated, or restricted resources are used.
+The learner is responsible for confirming that no production, shared, regulated, or restricted resources are used.
 
 ## Supported workstation patterns
 
 Use either:
 
-1. A RHEL 9 computer that meets the minimum requirements and serves as the Ansible control environment.
+1. A RHEL 9 computer that serves as the Ansible control environment.
 2. A Windows computer with Git and VS Code, plus access to a RHEL 9 remote system that serves as the Ansible control environment.
 
-WSL2 is not a supported path for this course.
+WSL2 is not supported. Windows learners must complete Appendix C before Module 2.
 
 ## Minimum lab systems
 
 The course needs:
 
 - One FIPS-enabled RHEL 9 Ansible control environment.
-- One FIPS-enabled RHEL 9 development target, which may be a separate virtual machine or another isolated development system.
-- Network and SSH connectivity from the control environment to the target.
-- A learner account with an approved local development privilege-escalation method for package and service tasks.
+- One FIPS-enabled RHEL 9 isolated development target.
+- Network and SSH connectivity from control environment to target.
+- A learner account with a local development privilege-escalation method for package and service tasks.
 - No production data, PII, PHI, credentials, or restricted system details.
 
-The learner may provision these systems personally in an authorized development account or local lab.
+The learner may provision these systems personally in a development account or local lab.
 
 ## Minimum tool readiness
 
@@ -53,58 +53,59 @@ Recommended tools:
 
 - Git 2.x or later
 - Python 3 supported by RHEL 9
-- Ansible Core version selected in `course-config/course-inputs.yml`
+- A learner-selected Ansible Core version compatible with the chosen collections
 - `ansible-lint`, when available
 - VS Code on RHEL 9 or Windows
 - ChatGPT access
 - Codex access when available
 
-VS Code and Codex are helpful but not required to complete every exercise. Equivalent text editors and manual Git commands are acceptable.
+VS Code and Codex are helpful but optional. Equivalent editors and manual Git commands are acceptable.
 
-## Learner configuration file
+## Learner configuration location
 
-Copy:
+Module 2 copies this tracked template into the learner lab repository:
 
 ```text
 course-config/course-inputs.example.yml
 ```
 
-to a private working copy named:
+After the lab repository is created, copy it to this ignored working file:
 
 ```text
 course-config/course-inputs.yml
 ```
 
-The private file is a learner planning record, not a secret store. Do not put passwords, tokens, private keys, or restricted identifiers in it. The course-content package provides recommended defaults; the learner records the values actually used in the lab.
+The starter `.gitignore` excludes the working file. It is a learner planning record, not a secret store. Do not put passwords, tokens, private keys, or restricted identifiers in it.
 
-## Required readiness decisions
+Before Module 2, record readiness decisions in a temporary local note outside the course-content repository. Transfer only non-secret selections to the ignored lab file after it exists.
+
+## Required learner decisions
 
 Before Module 5, record:
 
-- Control and target system roles
+- Control and target roles
 - SSH method
 - Development-only target confirmation
 - Privilege-escalation method
 - Package names
 - Supported Ansible Core range
 
-Before Module 7, record or create:
+Before Module 7, create and record:
 
-- A harmless training artifact
-- Its source, filename, purpose, expected contents, and SHA-256 checksum
+- The supplied harmless text artifact described in Module 7
+- Its local HTTP source, filename, expected contents, and calculated SHA-256 checksum
 
 Before Module 8, record:
 
-- Pinned MariaDB collection and version
-- Target Python database package
+- Pinned MariaDB collection and exact version
+- Target Python database package status
 - Database administrative access method
 - Password creation and temporary runtime-injection method
 
 Before Module 12, choose:
 
-- Remote Git provider and repository URL, or document that remote publication is skipped
-- Authentication method
-- Merge and tag approach for a personally controlled repository
+- Local-only completion, or
+- A remote Git provider, URL, authentication method, merge approach, and tag approach
 
 ## Self-review model
 
@@ -116,7 +117,11 @@ The learner performs the required human reviews:
 4. Review validation evidence before committing.
 5. Review sensitive-data exposure before publication.
 
-A second reviewer is optional unless the learner's environment or repository imposes its own rules.
+A second reviewer is optional unless the learner's selected environment imposes its own rules.
+
+## Policy applicability
+
+The course safety rules are mandatory for all learners. ACF/HHS personnel must additionally use the current internal policy sources available through their normal internal access. The course does not reproduce or replace those policies. Learners without access to ACF/HHS materials should follow the mandatory course rules and their own applicable policies.
 
 ## Readiness checklist
 
@@ -127,18 +132,18 @@ A second reviewer is optional unless the learner's environment or repository imp
 - [ ] I know the development privilege-escalation method.
 - [ ] Git, Python, and Ansible commands run on the control environment.
 - [ ] I have an editor and ChatGPT access.
-- [ ] I copied and reviewed the learner configuration template.
+- [ ] Windows path, when used, is defined through Appendix C.
 - [ ] I will not use production, shared, or restricted resources.
-- [ ] I understand that I am responsible for the module review gates.
+- [ ] I understand that I perform the module review gates.
 
 ## Completion evidence
 
-Record the tool versions and lab readiness decisions in a local note. Do not record secrets or private target details in the course-content repository.
+Record tool versions and lab-readiness decisions in a temporary local note outside the course-content repository. No learner Git repository exists yet.
 
 ## Safe stopping point
 
-Stop when the lab systems and minimum tools are ready. A learner repository does not exist yet, so no Git repository check is required here.
+Stop when the lab systems and minimum tools are ready.
 
 ## Resume instructions
 
-Reopen this document, complete the first unchecked readiness item, and then continue to `00-course-overview.md`.
+Reopen this document, complete the first unchecked readiness item, and continue to `00-course-overview.md`.

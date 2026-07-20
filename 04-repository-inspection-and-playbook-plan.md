@@ -16,18 +16,18 @@ fips_enabled: true
 
 ## Purpose
 
-Use Codex in read-only mode to inspect the repository, then create only the initial playbook, variable, template, and requirements skeleton.
+Use Codex in read-only mode to inspect the repository, then review and refine the supplied playbook, variable, template, and requirements skeleton.
 
 ## Learning objectives
 
 - Review repository structure before modification.
-- Create a syntax-valid skeleton with obvious placeholders.
-- Keep the collection decision unresolved until approved.
+- Keep the supplied skeleton syntax-valid while replacing only the placeholders required for Modules 5–7.
+- Keep the MariaDB collection decision unresolved until the learner selects and pins it in Module 8.
 - Avoid target access and unnecessary abstractions.
 
 ## Governing safety boundaries
 
-- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
+- The mandatory course safety rules apply to every learner. ACF/HHS personnel must also follow current internal policy available through their normal access; other learners follow their own applicable policy.
 - Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
 - Use only learner-confirmed, isolated RHEL 9 development systems. Do not run course automation against production or pre-production.
 - Require learner self-review before implementation, target execution, deployment, or publication.
@@ -43,11 +43,11 @@ Ask Codex to summarize files, constraints, missing decisions, and a minimal impl
 
 ### 2. Refine the provided skeleton
 
-Add `playbooks/deploy_lamp.yml`, `vars/lamp.yml`, `templates/index.php.j2`, `templates/app-config.php.j2`, and `requirements.yml`.
+Review and update the existing `playbooks/deploy_lamp.yml`, `vars/lamp.yml`, `templates/index.php.j2`, `templates/app-config.php.j2`, and `requirements.yml`. Do not recreate or duplicate them.
 
 ### 3. Keep placeholders safe
 
-Placeholders must be obvious and must cause validation to fail before target execution if unresolved.
+A placeholder blocks execution only when the current module depends on it. Module 5 package and service work may proceed while the Module 8 MariaDB collection entry remains unresolved. Any package, path, inventory, privilege, or target variable required by the current module must be resolved before that module executes.
 
 ### 4. Validate locally
 

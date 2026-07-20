@@ -27,7 +27,7 @@ Establish a practical boundary for using AI during automation development. Learn
 
 ## Governing safety boundaries
 
-- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
+- The mandatory course safety rules apply to every learner. ACF/HHS personnel must also follow current internal policy available through their normal access; learners outside ACF/HHS follow their own applicable policy.
 - Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
 - Use only learner-confirmed, isolated RHEL 9 development systems. Do not run course automation against production or pre-production.
 - Require learner self-review before implementation, target execution, deployment, or publication.
@@ -79,7 +79,7 @@ Stop only when the working tree is clean or deliberately documented, target stat
 
 ## Resume instructions
 
-Return to the learner repository, confirm the active branch and `git status`, review the latest module evidence, and resume at the first unchecked item.
+Reopen the course package and your local readiness/safety notes. Review the prohibited-data checklist and continue at the first incomplete Module 1 item. The learner repository is created in Module 2.
 
 ## Continue to
 

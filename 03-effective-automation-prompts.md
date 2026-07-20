@@ -16,7 +16,7 @@ fips_enabled: true
 
 ## Purpose
 
-Turn the LAMP project objective into a bounded design and prompt plan before any implementation files are generated.
+Turn the LAMP project objective into a bounded design and prompt plan before implementation logic is added to the supplied skeleton.
 
 ## Learning objectives
 
@@ -27,7 +27,7 @@ Turn the LAMP project objective into a bounded design and prompt plan before any
 
 ## Governing safety boundaries
 
-- Current ACF and HHS policy is authoritative. Draft course standards are non-authoritative until formally approved.
+- The mandatory course safety rules apply to every learner. ACF/HHS personnel must also follow current internal policy available through their normal access; other learners follow their own applicable policy.
 - Do not provide AI systems with credentials, secrets, PII, PHI, production data, private inventory, restricted host information, or protected configuration content.
 - Use only learner-confirmed, isolated RHEL 9 development systems. Do not run course automation against production or pre-production.
 - Require learner self-review before implementation, target execution, deployment, or publication.
@@ -56,7 +56,7 @@ Limit Codex by file, module type, prohibited actions, validation commands, and t
 ## Validation and evidence
 
 - Design and prompt plan reviewed.
-- No implementation file generated prematurely.
+- No target-changing implementation logic was generated prematurely.
 - Minimal structure justified.
 
 ## Checklist

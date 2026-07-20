@@ -1,22 +1,25 @@
-# Self-Paced Revision Notes
+# Self-Paced Revision Notes - Revision 4
 
-This revision incorporates the second continuity audit and changes the course operating model.
+This revision applies the independent-student audit for reviewed revision `6c740e1`.
 
-## Operating-model changes
+## Linear-flow corrections
 
-- The course is explicitly self-paced.
-- The learner is the required human reviewer for plans, diffs, target confirmation, validation, and assessment.
-- No instructor or organizational approval is required for testing on a learner-controlled development system.
-- External review is optional unless imposed by the learner's chosen environment or repository.
-- The learner may use any workstation meeting the requirements: RHEL 9 directly, or Windows with access to a RHEL 9 remote control environment.
+- The ignored learner configuration now lives consistently in the learner lab repository at `course-config/course-inputs.yml`.
+- The starter repository includes the configuration example and `.gitignore` excludes the working copy.
+- Module 1 no longer resumes into a repository that has not been created.
+- Modules 3 and 4 explicitly populate and refine the supplied skeleton rather than recreating it.
+- Windows learners complete Appendix C before Module 2.
+- Module 13 supports both Module 12 local-only and remote-publication paths.
 
-## Continuity corrections
+## Self-paced content corrections
 
-- Module 2 stages files before the initial self-review and commits the starter baseline on `main` before branching.
-- Modules 3 and 4 populate and refine the supplied skeleton rather than recreating files.
-- Module 5 may run while Module 8 collection requirements remain empty.
-- Module 12 pushes remote `main` before opening a change targeting it.
-- Tool-readiness checks are included in prerequisites and Module 2.
-- Modules 8 and 13 have corrected total durations.
-- Completion evidence and terminal section order are normalized.
-- Appendix prerequisites appear before their workflows.
+- Remaining instructor, handoff, named-reviewer, and organization-decision language was removed from core implementation modules.
+- Module 7 is now a fully self-contained harmless artifact exercise using a learner-created text file, local HTTP server, and learner-calculated SHA-256.
+- Module 8 follows the correct order: dependency selection, planning, plan self-review, implementation, diff review, target confirmation, execution, idempotence, and drift.
+- `python3-PyMySQL` is introduced in Module 8 rather than the Module 5 package baseline.
+
+## Independent validation improvements
+
+- Modules 5–8 now contain expected-state contracts with required files, variables, paths or data identifiers, first-run expectations, second-run expectations, and validation commands.
+- Course safety rules are distinguished from organization-specific policy.
+- Editorial issues in Appendices A–C were corrected.
