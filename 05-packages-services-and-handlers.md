@@ -58,7 +58,7 @@ Required target state:
 - `mariadb` enabled and started
 - No configuration handler runs during ordinary package/service convergence
 
-Expected first run: package and service tasks may report `changed`.  
+Expected first run: package and service tasks may report `changed`.
 Expected second run: no unexplained changes.
 
 ## 1. Create the real inventory

@@ -1,15 +1,15 @@
 ---
 title: Module 8 - MariaDB Data and PHP Integration
 document_type: learner_module
-version: 2.0
+version: 3.0
 status: draft
 owner: ACFTECH
 module_number: 8
-estimated_active_time: 65-95 minutes total
+estimated_active_time: 75-105 minutes total
 micro_phases:
-  - 8A dependency and secret readiness: 20-30 minutes
+  - 8A dependency and secret readiness: 25-35 minutes
   - 8B plan, implement, and review: 25-35 minutes
-  - 8C execute, idempotence, and drift: 20-30 minutes
+  - 8C execute, idempotence, and drift: 25-35 minutes
 operational_impact: development target change
 training_operating_system: rhel_9
 ansible_control_environment: rhel_9
@@ -20,13 +20,15 @@ fips_enabled: true
 
 ## Purpose
 
-Complete the database-backed application using learner-selected pinned dependencies and a local runtime secret process that keeps the secret outside Git, AI, command arguments, and validation evidence.
+Complete the database-backed application using a pinned MariaDB collection and a local runtime secret process that keeps the secret outside Git, AI, command arguments, and validation evidence.
 
 ## Expected-state contract
 
 Required dependency decisions:
 
-- Pin an exact `community.mysql` version compatible with the learner's Ansible Core version.
+- Record the installed `ansible-core` version.
+- Select one exact MariaDB collection version after checking its documented `requires_ansible` value.
+- Record the collection name, exact version, source, documentation URL, and compatibility evidence in the ignored learner configuration.
 - Install `python3-PyMySQL` on the RHEL 9 target in this module.
 - Use the local MariaDB Unix socket for administrative module access when available.
 
@@ -54,37 +56,74 @@ Required files changed:
 - `templates/index.php.j2`
 - `docs/validation.md`
 
-Required target paths remain:
+Expected first run: Python dependency, database, user, schema, row, protected config, and PHP page may change.
 
-- `/etc/acftech-lamp-lab/app-config.php`
-- `/var/www/html/index.php`
+Expected second run: no unexplained changes.
 
-Expected first run: Python dependency, database, user, schema, row, protected config, and PHP page may change.  
-Expected second run: no unexplained changes.  
 Controlled row drift: exactly one row-management task corrects the value, followed by a clean run.
 
 ## Runtime secret contract
 
 The playbook consumes `lamp_database_password`. The learner creates a strong unique lab password outside AI and stores it only through a temporary local runtime method outside Git.
 
-Acceptable core-course pattern:
+Core-course pattern:
 
-1. Create an ignored temporary variables file outside the repository or in an explicitly ignored location.
-2. Restrict it to the learner account.
-3. Load it with `--extra-vars @PATH_TO_IGNORED_FILE`.
-4. Delete it or secure it after the work session.
+1. Create a temporary variables file in an explicitly ignored location such as `~/.config/acftech-course1/runtime-secrets.yml`.
+2. Restrict it to the learner account with mode `0600`.
+3. Load it with `--extra-vars @PATH_TO_IGNORED_SECRET_FILE`.
+4. Secure or remove it after the work session.
 
 Do not put the value in normal variables, shell history, command text, AI prompts, or validation evidence. Appendices A and B provide alternative sources.
 
 ## Phase 8A - Select and install dependencies
 
-1. Select and record the Ansible Core-compatible exact `community.mysql` version.
-2. Update `requirements.yml`.
-3. Install the collection from the recorded source.
-4. Add `python3-PyMySQL` to `lamp_packages` and run the package portion of the playbook.
-5. Confirm the target Python interpreter can import PyMySQL.
-6. Confirm local Unix-socket administrative access works without placing an administrative password in Git.
-7. Verify the runtime secret source can define `lamp_database_password` without printing it.
+### 1. Record the controller version
+
+```bash
+ansible --version
+ansible-galaxy --version
+python3 --version
+```
+
+Record the `ansible-core` version in `course-config/course-inputs.yml`.
+
+### 2. Select a compatible collection version
+
+Use the official collection documentation or the installed collection's `meta/runtime.yml` as the authority for `requires_ansible`.
+
+Selection procedure:
+
+1. Choose the collection name used by the course release. Existing course code may use `community.mysql`; newer releases may use its successor namespace.
+2. Open the official collection documentation for the exact candidate release.
+3. Confirm its documented supported `ansible-core` range includes the installed controller version.
+4. Confirm the required modules exist: database, user, query, and information modules.
+5. Pin the exact version in `requirements.yml`; do not use an open range or `latest`.
+6. Install the pinned version.
+7. Inspect installed metadata and record the evidence:
+
+```bash
+ansible-galaxy collection list
+ansible-doc -l | grep -E '(community|ansible)\.mysql'
+find ~/.ansible/collections/ansible_collections -path '*/mysql/meta/runtime.yml' -print -exec cat {} \;
+```
+
+If the collection documentation indicates a namespace migration or deprecation, use one namespace consistently throughout `requirements.yml` and the playbook. Do not mix redirected and current FQCNs.
+
+### 3. Install and verify target Python support
+
+Add `python3-PyMySQL` to `lamp_packages`, run the package portion of the playbook, then verify:
+
+```bash
+ansible lamp_servers -i inventory/development.ini \
+  -m ansible.builtin.command \
+  -a "python3 -c 'import pymysql; print(pymysql.__version__)'"
+```
+
+This command is a read-only validation check, not an implementation substitute.
+
+### 4. Confirm administrative and runtime-secret readiness
+
+Confirm local Unix-socket administrative access works without storing an administrative password in Git. Confirm the temporary secret source defines `lamp_database_password` without printing it.
 
 Safe stopping point: dependencies and secret delivery are ready; no database objects have been created.
 
@@ -95,14 +134,14 @@ Safe stopping point: dependencies and secret delivery are ready; no database obj
 3. Implement without target execution:
    - Database creation with a purpose-built module
    - Localhost application user with `SELECT` only
-   - Table creation with an approved database module or parameterized query
+   - Table creation with the selected collection's query module or another reviewed purpose-built method
    - Query-before-insert/update row management for accurate changes
    - Protected PHP configuration with `no_log: true`
    - PDO query using a prepared statement
    - HTML-escaped database output and generic public errors
 4. Run `git diff --check`, syntax check, and lint when available.
 5. Review the complete diff and confirm no secret, privilege expansion, shell SQL, or new database appears.
-6. Confirm the target is the isolated RHEL 9 development target.
+6. Confirm the target is the learner-confirmed isolated RHEL 9 development target.
 
 Safe stopping point: implementation is locally validated and self-reviewed; no database execution has begun.
 
@@ -121,16 +160,28 @@ Safe stopping point: implementation is locally validated and self-reviewed; no d
 ```bash
 git diff --check
 ansible-galaxy collection install -r requirements.yml
-ansible-playbook --syntax-check -i inventory/development.ini.example playbooks/deploy_lamp.yml
-ansible-playbook --check --diff -i inventory/development.ini playbooks/deploy_lamp.yml --extra-vars @PATH_TO_IGNORED_SECRET_FILE
-ansible-playbook -i inventory/development.ini playbooks/deploy_lamp.yml --extra-vars @PATH_TO_IGNORED_SECRET_FILE
+ansible-playbook --syntax-check \
+  -i inventory/development.ini.example \
+  playbooks/deploy_lamp.yml
+ansible-playbook --check --diff \
+  -i inventory/development.ini \
+  playbooks/deploy_lamp.yml \
+  --extra-vars @PATH_TO_IGNORED_SECRET_FILE
+ansible-playbook \
+  -i inventory/development.ini \
+  playbooks/deploy_lamp.yml \
+  --extra-vars @PATH_TO_IGNORED_SECRET_FILE
+curl --fail --silent --show-error http://DEVELOPMENT_TARGET/
 ```
 
-Repeat the final command with identical inputs for idempotence.
+Repeat the final playbook command with identical inputs for idempotence.
 
 ## Checklist
 
-- [ ] Exact collection version was learner-selected, recorded, and installed.
+- [ ] Installed `ansible-core` version was recorded.
+- [ ] Exact collection name and version were pinned.
+- [ ] Official compatibility evidence was recorded.
+- [ ] One collection namespace is used consistently.
 - [ ] `python3-PyMySQL` was added in Module 8, not Module 5.
 - [ ] Unix-socket or other learner-selected administrative access was verified.
 - [ ] Runtime password remained outside Git, AI, command text, and evidence.
@@ -142,7 +193,7 @@ Repeat the final command with identical inputs for idempotence.
 
 ## Completion evidence
 
-Record pinned dependencies, secret-source method without the value, database identifiers, application privilege, first and second runs, drift correction, and final HTTP validation.
+Record controller version, pinned collection name/version, compatibility evidence, secret-source method without the value, database identifiers, application privilege, first and second runs, drift correction, and final HTTP validation.
 
 ## Safe stopping point
 

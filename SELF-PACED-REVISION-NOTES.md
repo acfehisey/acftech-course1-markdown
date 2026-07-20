@@ -23,3 +23,10 @@ This revision applies the independent-student audit for reviewed revision `6c740
 - Modules 5–8 now contain expected-state contracts with required files, variables, paths or data identifiers, first-run expectations, second-run expectations, and validation commands.
 - Course safety rules are distinguished from organization-specific policy.
 - Editorial issues in Appendices A–C were corrected.
+
+## Revision 5
+
+- Resolved the rerun audit blockers and instructional deficits.
+- Added `tools/verify-course-package.sh` and `END-TO-END-REVIEW.md`.
+- Added checksum-gated artifact handling, explicit SELinux validation, objective assessment scoring, optional code-assistant/manual paths, and collection compatibility verification.
+- Corrected additional end-to-end consistency issues in inventory group names, starter terminology, Module 9 expected state, and MariaDB namespace guidance.

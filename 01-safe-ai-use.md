@@ -39,7 +39,15 @@ Establish a practical boundary for using AI during automation development. Learn
 
 ### 1. Define the authority order
 
-Use current ACF/HHS policy first, followed by approved standards, tool guidance, project requirements, and examples. State uncertainty rather than inventing a requirement.
+Use this conditional authority order:
+
+1. Laws, regulations, and policies that apply to the learner and the learner-controlled environment.
+2. For ACF/HHS personnel, current ACF/HHS policy available through normal internal access.
+3. Mandatory course safety rules in this package.
+4. Reviewed project requirements and learner configuration.
+5. Tool documentation and examples.
+
+Learners who are not subject to ACF/HHS policy do not treat it as a prerequisite. State uncertainty rather than inventing a requirement.
 
 ### 2. Create a safe prompt checklist
 
@@ -49,9 +57,9 @@ Every implementation prompt identifies allowed files, prohibited actions, valida
 
 Replace real hostnames, account identifiers, usernames, URLs, and paths with descriptive placeholders. Retain only the evidence needed to diagnose the issue.
 
-### 4. Define human gates
+### 4. Define learner review gates
 
-Human review is required before changing the target, deploying, publishing, approving, or changing security and authorization boundaries.
+The learner pauses to review the plan, diff, target identity, and validation evidence before changing the development target or publishing. Optional peer review may be added, but it is not required for course progress.
 
 ## Validation and evidence
 

@@ -147,3 +147,7 @@ Stop when the lab systems and minimum tools are ready.
 ## Resume instructions
 
 Reopen this document, complete the first unchecked readiness item, and continue to `00-course-overview.md`.
+
+## Continue to
+
+`00-course-overview.md`

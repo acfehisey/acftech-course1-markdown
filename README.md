@@ -21,7 +21,8 @@ The `starter-files/` directory contains every initial learner-repository file na
 
 - Core modules: `00` through `13`
 - Optional appendices: `appendices/appendix-a` through `appendix-d`
-- Learner configuration template: `course-config/course-inputs.example.yml`
+- Canonical learner configuration template: `course-config/course-inputs.example.yml`
+- Package verification script: `tools/verify-course-package.sh`
 - Copy-ready learner baseline: `starter-files/`
 
 ## Supported environment
@@ -54,3 +55,11 @@ The following are mandatory course rules for every learner:
 - Use SHA-256 or another specifically justified FIPS-compatible algorithm; never use MD5.
 
 Learners working within ACF/HHS must also follow the current internal policies available to them. Learners outside ACF/HHS should follow their own applicable rules while preserving the mandatory course safety rules above.
+
+## Course-assistant availability
+
+Codex is optional. Modules that mention Codex also support another code assistant or a fully manual inspection and implementation path. The learner must preserve the same file boundaries, safety rules, diff review, and validation regardless of tool choice.
+
+## Dependency release note
+
+The course does not use an unpinned MariaDB collection. Module 8 requires the learner to compare the installed `ansible-core` version with the exact collection release's documented `requires_ansible` metadata. The current course template uses the `ansible.mysql` namespace; learners using an older course release must follow that release consistently and must not mix namespaces.

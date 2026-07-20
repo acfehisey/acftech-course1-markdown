@@ -41,7 +41,7 @@ Open the course-content package and verify that hidden files are visible. When u
 - Use a RHEL 9 terminal for Ansible operations.
 - Confirm the terminal environment before running commands.
 
-Codex is optional. When used, restrict it to the learner repository and begin with read-only inspection.
+Codex is optional. Another code assistant or a manual workflow is equally valid. When any assistant is used, restrict it to the learner repository and begin with read-only inspection.
 
 ## 3. Create the learner repository on `main`
 

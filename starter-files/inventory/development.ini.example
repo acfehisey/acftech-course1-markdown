@@ -1,9 +1,9 @@
-# Copy to inventory/development.ini and replace values through the approved
-# infrastructure handoff. The real file is ignored by Git.
+# Copy to inventory/development.ini and replace placeholders with values for
+# the learner-confirmed isolated development target. The real file is ignored.
 [lamp_servers]
-RHEL9_DEVELOPMENT_HOST ansible_user=APPROVED_REMOTE_USER
+RHEL9_DEVELOPMENT_HOST ansible_user=REMOTE_USER
 
 [lamp_servers:vars]
-# Set only when required by the approved environment handoff.
+# Enable only when required by the learner-selected development privilege method.
 # ansible_become=true
 # ansible_become_method=sudo

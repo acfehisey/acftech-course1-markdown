@@ -1,11 +1,11 @@
 ---
 title: Module 7 - Remote Files, FIPS Checksums, and Cleanup
 document_type: learner_module
-version: 2.0
+version: 3.0
 status: draft
 owner: ACFTECH
 module_number: 7
-estimated_active_time: 30-40 minutes
+estimated_active_time: 40-55 minutes
 operational_impact: development target change
 training_operating_system: rhel_9
 ansible_control_environment: rhel_9
@@ -16,7 +16,7 @@ fips_enabled: true
 
 ## Purpose
 
-Create a harmless non-executable training artifact, serve it from the learner's control environment, validate it with SHA-256, place it safely, and clean temporary content.
+Create a harmless non-executable training artifact, serve it from the learner's RHEL 9 control environment, validate it with SHA-256, place it safely, and avoid repeated temporary work after the final artifact is correct.
 
 ## Expected-state contract
 
@@ -24,18 +24,14 @@ Artifact content:
 
 ```text
 ACFTECH Course 1 harmless training artifact
-
 ```
 
-Artifact filename:
+Artifact filename: `course1-training-artifact.txt`
 
-```text
-course1-training-artifact.txt
-```
+Final target path: `/opt/acftech/course1/course1-training-artifact.txt`
 
-Source: a temporary learner-controlled HTTP server on the RHEL 9 control environment.  
-Final target path: `/opt/acftech/course1/course1-training-artifact.txt`.  
-Checksum: learner-calculated SHA-256, exactly 64 hexadecimal characters.  
+Checksum: learner-calculated SHA-256, exactly 64 hexadecimal characters.
+
 The artifact must never be executed.
 
 Required files changed:
@@ -45,6 +41,10 @@ Required files changed:
 - `playbooks/deploy_lamp.yml`
 - `docs/validation.md`
 
+Expected first run: target directory, temporary download, final placement, and cleanup may change.
+
+Expected second run: no artifact task changes. Temporary download and cleanup are skipped because the final file already has the expected checksum.
+
 ## 1. Create the artifact on the control environment
 
 Outside the learner repository:
@@ -52,73 +52,124 @@ Outside the learner repository:
 ```bash
 mkdir -p ~/course1-artifact-source
 printf '%s
-' 'ACFTECH Course 1 harmless training artifact'   > ~/course1-artifact-source/course1-training-artifact.txt
+' 'ACFTECH Course 1 harmless training artifact' \
+  > ~/course1-artifact-source/course1-training-artifact.txt
 sha256sum ~/course1-artifact-source/course1-training-artifact.txt
 ```
 
 Record the 64-character SHA-256 value in the ignored learner configuration and in `vars/lamp.yml` as non-secret metadata.
 
-## 2. Start a temporary local HTTP server
+## 2. Identify a target-reachable control address
 
-From the source directory:
+List candidate addresses on the control environment:
+
+```bash
+ip -brief address show scope global
+```
+
+Choose an address on the development-only network that the target can reach. Do not bind to a public interface.
+
+Start the temporary server:
 
 ```bash
 cd ~/course1-artifact-source
-python3 -m http.server 8000 --bind CONTROL_ENVIRONMENT_REACHABLE_ADDRESS
+python3 -m http.server 8000 --bind CONTROL_REACHABLE_ADDRESS
 ```
 
-Use an address reachable only from the development target. Keep the terminal open during the exercise. Do not expose the server publicly.
+From the target, test connectivity before implementing the playbook:
 
-## 3. Implement the artifact workflow
+```bash
+curl --fail --head \
+  http://CONTROL_REACHABLE_ADDRESS:8000/course1-training-artifact.txt
+```
 
-1. Create `/var/tmp/acftech-course1-artifact`.
-2. Use `ansible.builtin.get_url` with certificate validation left at its default and `checksum: "sha256:{{ lamp_artifact_sha256 }}"`.
-3. Copy the validated remote file to `/opt/acftech/course1/course1-training-artifact.txt` with `remote_src: true`.
-4. Set a non-executable mode such as `0644`.
-5. Remove the temporary directory after successful placement.
-6. Do not use `shell`, `command`, `curl`, or `wget`.
+When direct target-to-control connectivity is not available, use a learner-controlled development-only HTTP source that provides the exact same file. Record the source pattern without private addresses.
+
+## 3. Implement a checksum-gated workflow
+
+Use this task sequence:
+
+1. Ensure `/opt/acftech/course1` exists.
+2. Use `ansible.builtin.stat` with `checksum_algorithm: sha256` on the final path.
+3. Set one condition such as `lamp_artifact_needs_update` when the file is missing or its checksum differs.
+4. Only when that condition is true:
+   - Create `/var/tmp/acftech-course1-artifact`.
+   - Download with `ansible.builtin.get_url` and `checksum: "sha256:{{ lamp_artifact_sha256 }}"`.
+   - Copy the validated remote file to the final path with `remote_src: true` and mode `0644`.
+   - Remove the temporary directory after successful placement.
+5. Do not use `shell`, `command`, `curl`, or `wget` in the playbook.
+
+The final-file checksum gate prevents create/download/delete tasks from changing on an identical second run.
 
 ## 4. Learner self-review gate
 
 Before execution, verify:
 
-- Source is learner-controlled and development-only
-- SHA-256 is 64 hexadecimal characters
-- Destination is course-specific
-- Artifact is non-executable
-- Temporary cleanup occurs only after successful placement
-- No MD5 appears in active implementation
+- The source is learner-controlled and development-only.
+- Target-to-source connectivity succeeds.
+- SHA-256 is 64 hexadecimal characters.
+- Destination is course-specific.
+- Artifact is non-executable.
+- Temporary work is conditional on the final checksum.
+- Cleanup occurs only after successful placement.
+- No MD5 appears in active implementation.
 
 ## 5. Validate
 
-Run syntax, check mode, first execution, and an identical second execution. Then temporarily change one checksum character and confirm download validation fails without replacing the final artifact. Restore the correct checksum and rerun.
+Run:
 
-Expected first run: temporary download, final placement, and cleanup may change.  
-Expected second run: no unexplained final-state changes. Temporary workflow behavior must be documented if it produces an expected transient change.
+```bash
+git diff --check
+ansible-playbook --syntax-check \
+  -i inventory/development.ini.example \
+  playbooks/deploy_lamp.yml
+ansible-playbook --check --diff \
+  -i inventory/development.ini \
+  playbooks/deploy_lamp.yml
+ansible-playbook \
+  -i inventory/development.ini \
+  playbooks/deploy_lamp.yml
+ansible-playbook \
+  -i inventory/development.ini \
+  playbooks/deploy_lamp.yml
+```
+
+Expected second run: final `stat` is `ok`; temporary create, download, copy, and cleanup tasks are skipped; no artifact task reports `changed`.
+
+Validate the target checksum:
+
+```bash
+ansible lamp_servers -i inventory/development.ini -b \
+  -m ansible.builtin.stat \
+  -a 'path=/opt/acftech/course1/course1-training-artifact.txt checksum_algorithm=sha256'
+```
+
+Temporarily change one configured checksum character and confirm download validation fails without replacing the correct final artifact. Restore the checksum and rerun. Because the final file is already correct, force this negative test only in a temporary uncommitted test branch or by temporarily moving the final file aside and restoring it after the test. Record the safe test method.
 
 ## Checklist
 
 - [ ] Exact harmless artifact content was created.
 - [ ] SHA-256 was calculated locally; MD5 is absent.
-- [ ] Source server is learner-controlled and development-only.
+- [ ] A target-reachable, development-only source was confirmed.
 - [ ] Final path and mode match the contract.
 - [ ] Artifact is never executed.
+- [ ] Temporary work is gated by the final-file checksum.
 - [ ] Complete diff was self-reviewed.
 - [ ] Successful cleanup was validated.
-- [ ] Checksum-failure behavior was tested.
-- [ ] Second run has no unexplained final-state changes.
+- [ ] Checksum-failure behavior was tested safely.
+- [ ] No artifact task changes on the identical second run.
 
 ## Completion evidence
 
-Record the filename, SHA-256, source pattern without private addresses, expected content, first-run changes, checksum-failure result, cleanup result, and second-run result.
+Record the filename, SHA-256, source pattern without private addresses, connectivity result, expected content, first-run changes, checksum-failure result, cleanup result, and clean second-run task recap.
 
 ## Safe stopping point
 
-Stop the temporary HTTP server after checksum validation, placement, cleanup, and second-run evidence are complete.
+Stop the temporary HTTP server after checksum validation, placement, cleanup, and clean second-run evidence are complete.
 
 ## Resume instructions
 
-Recreate the exact artifact content if needed, recalculate and compare the SHA-256 value, restart the local HTTP server, and confirm the branch and target before resuming.
+Recreate the exact artifact content if needed, compare its SHA-256 with the recorded value, restart the development-only HTTP server, test target connectivity, and confirm branch and target before resuming.
 
 ## Continue to
 

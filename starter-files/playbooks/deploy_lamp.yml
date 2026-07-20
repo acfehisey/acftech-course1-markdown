@@ -9,4 +9,4 @@
   tasks:
     - name: Confirm the playbook skeleton is loaded
       ansible.builtin.debug:
-        msg: Course 1 playbook skeleton loaded; no target change is authorized yet.
+        msg: Course 1 playbook skeleton loaded; target-changing logic has not been added yet.

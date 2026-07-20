@@ -1,5 +1,5 @@
 ---
-# Self-paced learner configuration template. Do not put real secrets here.
+# Canonical self-paced learner configuration template. Do not put real secrets here.
 course_release_id: COURSE_RELEASE_ID
 
 lab:
@@ -27,9 +27,12 @@ software:
     - php
     - php-mysqlnd
     - mariadb-server
-  mysql_collection_name: community.mysql
+  mysql_collection_name: ansible.mysql
   mysql_collection_version: LEARNER_PINNED_EXACT_VERSION
-  mysql_collection_source: ansible_galaxy_or_approved_mirror
+  mysql_collection_source: ansible_galaxy_or_learner_selected_mirror
+  mysql_collection_documentation_url: OFFICIAL_DOCUMENTATION_URL
+  mysql_collection_requires_ansible: RECORDED_REQUIRES_ANSIBLE_VALUE
+  mysql_collection_compatibility_verified: false
 
 artifact:
   approval_reference: learner_created_harmless_training_artifact

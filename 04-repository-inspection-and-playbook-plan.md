@@ -16,7 +16,7 @@ fips_enabled: true
 
 ## Purpose
 
-Use Codex in read-only mode to inspect the repository, then review and refine the supplied playbook, variable, template, and requirements skeleton.
+Use Codex, another code assistant, or a manual read-only inspection to review the repository, then refine the supplied playbook, variable, template, and requirements skeleton.
 
 ## Learning objectives
 
@@ -39,7 +39,7 @@ Use Codex in read-only mode to inspect the repository, then review and refine th
 
 ### 1. Run read-only inspection
 
-Ask Codex to summarize files, constraints, missing decisions, and a minimal implementation sequence.
+Ask the available code assistant to summarize files, constraints, missing decisions, and a minimal implementation sequence. Without a code assistant, run `find`, `git status`, and `git grep` and record the same summary manually in `docs/design.md`.
 
 ### 2. Refine the provided skeleton
 
@@ -56,7 +56,7 @@ Run `git diff --check`, syntax check, and lint when available.
 ## Validation and evidence
 
 - Skeleton is syntax-valid.
-- Only approved files changed.
+- Only planned files changed.
 - No remote, target connection, secret, or AWS logic exists.
 
 ## Checklist

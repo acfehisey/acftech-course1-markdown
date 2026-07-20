@@ -35,6 +35,32 @@ Add a second PHP page and two-way navigation to demonstrate that an idempotent p
 - The systems are FIPS-enabled. Use SHA-256 or another specifically approved FIPS-compatible algorithm; do not use MD5.
 - Prefer small, reviewable changes. Include validation, second-run idempotence evidence, rollback guidance, and a safe stopping point.
 
+
+## Expected-state contract
+
+Required files changed:
+
+- `vars/lamp.yml`
+- `playbooks/deploy_lamp.yml`
+- `templates/index.php.j2`
+- `templates/about.php.j2`
+- `docs/validation.md`
+
+Required target path: `/var/www/html/about.php`, `root:root`, mode `0644`.
+
+Required static about-page heading: `About the ACFTECH Course 1 LAMP Lab`.
+
+Required navigation:
+
+- Home page links to `/about.php`.
+- About page links to `/`.
+
+Expected first change run: `index.php` and `about.php` may report `changed`; database, packages, services, protected configuration, and handlers remain stable.
+
+Expected second run: no unexplained changes.
+
+Controlled drift: editing only `/var/www/html/about.php` causes only the about-page template task to correct it, followed by a clean run.
+
 ## Workflow
 
 ### 1. Establish a clean baseline

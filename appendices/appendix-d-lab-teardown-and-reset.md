@@ -20,7 +20,7 @@ Create a separate, explicitly confirmed teardown playbook that removes only the 
 
 ## Before you begin
 
-Select the teardown level before writing or running tasks. Level 1 removes application files only. Level 2 also removes the training database and application user and is the course default. Level 3 additionally removes packages and requires extra caution. The exact confirmation phrase is `REMOVE_APPROVED_COURSE1_LAB`.
+Select the teardown level before writing or running tasks. Level 1 removes application files only. Level 2 also removes the training database and application user and is the course default. Level 3 additionally removes packages and requires extra caution. The exact confirmation phrase is `REMOVE_COURSE1_DEVELOPMENT_LAB`.
 
 ## Learning objectives
 
@@ -84,6 +84,6 @@ Stop only when the working tree is clean or deliberately documented, target stat
 
 The exact required confirmation phrase is:
 
-`REMOVE_APPROVED_COURSE1_LAB`
+`REMOVE_COURSE1_DEVELOPMENT_LAB`
 
 The teardown playbook must fail before destructive tasks unless `confirm_lamp_teardown` exactly matches this phrase.

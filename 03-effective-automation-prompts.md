@@ -22,7 +22,7 @@ Turn the LAMP project objective into a bounded design and prompt plan before imp
 
 - Define functional, Ansible, safety, and acceptance requirements.
 - Create a minimal file plan.
-- Write separate ChatGPT planning and Codex implementation prompts.
+- Write separate planning and implementation prompts for ChatGPT, Codex, another code assistant, or a manual workflow.
 - Reject roles, frameworks, and scope expansion without a requirement.
 
 ## Governing safety boundaries
@@ -51,12 +51,13 @@ Ask for assumptions, risks, minimal task sequence, acceptance tests, and human-r
 
 ### 4. Write the implementation boundary
 
-Limit Codex by file, module type, prohibited actions, validation commands, and target-access prohibition.
+Limit the code assistant by file, module type, prohibited actions, validation commands, and target-access prohibition. When no code assistant is available, convert the same boundary into a manual implementation checklist and make each change yourself.
 
 ## Validation and evidence
 
 - Design and prompt plan reviewed.
 - No target-changing implementation logic was generated prematurely.
+- A manual fallback is documented when no code assistant is available.
 - Minimal structure justified.
 
 ## Checklist

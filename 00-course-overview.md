@@ -16,7 +16,7 @@ fips_enabled: true
 
 ## Purpose
 
-This self-paced course prepares experienced Windows and Linux system administrators to use ChatGPT and Codex safely while building a small Ansible-managed LAMP application on RHEL 9.
+This self-paced course prepares experienced Windows and Linux system administrators to use ChatGPT and an optional code assistant safely while building a small Ansible-managed LAMP application on RHEL 9.
 
 ## Before beginning
 
