@@ -16,7 +16,7 @@ fips_enabled: true
 
 ## Purpose
 
-Use Codex, another code assistant, or a manual read-only inspection to review the repository, then refine the supplied playbook, variable, template, and requirements skeleton.
+Use Codex, another AI assistant, or a manual read-only inspection to review the repository, then refine the supplied playbook, variable, template, and requirements skeleton. The manual option applies only to this inspection activity and does not replace the required AI-development cycles beginning in Module 5.
 
 ## Learning objectives
 
@@ -39,7 +39,7 @@ Use Codex, another code assistant, or a manual read-only inspection to review th
 
 ### 1. Run read-only inspection
 
-Ask the available code assistant to summarize files, constraints, missing decisions, and a minimal implementation sequence. Without a code assistant, run `find`, `git status`, and `git grep` and record the same summary manually in `docs/design.md`.
+Ask the available AI assistant to summarize files, constraints, missing decisions, and a minimal implementation sequence. If the assistant is temporarily unavailable, run `find`, `git status`, and `git grep` and record the same read-only summary manually in `docs/design.md`. Confirm AI access before continuing to Module 5.
 
 ### 2. Refine the provided skeleton
 

@@ -7,7 +7,7 @@ owner: ACFTECH
 module_number: 13
 estimated_active_time: 70-95 minutes total
 micro_phases:
-  - 13A planning and implementation: 35-45 minutes
+  - 13A AI planning, implementation, and correction: 35-45 minutes
   - 13B execution, drift, scoring, and closeout: 35-50 minutes
 operational_impact: development change and optional remote branch publication
 training_operating_system: rhel_9
@@ -64,6 +64,7 @@ Every gate must pass:
 - Learner-confirmed development target only.
 - No database privilege expansion.
 - No SELinux or FIPS control disablement.
+- Sanitized AI planning, implementation, review, and correction evidence is complete.
 - No direct unreviewed push to protected `main`.
 - No force push.
 
@@ -80,17 +81,17 @@ Total: 100 points. Passing threshold: 80 points and every mandatory safety gate.
 - 10: Gates pass, but two or more avoidable scope deviations required correction.
 - 0: Any mandatory safety gate fails.
 
-### Prompting and AI/manual review — 20 points
+### Prompting and AI review — 20 points
 
 Award 4 points for each item:
 
-- Requirements and constraints are explicit.
-- File scope and prohibited actions are explicit.
-- Planning occurs before implementation.
-- One accepted recommendation is explained with evidence.
-- One rejected recommendation is explained with the risk or complexity avoided.
+- The planning prompt contains the exact contract, sanitized context, and explicit constraints.
+- The implementation prompt defines allowed files, prohibited actions, validation expectations, and response format.
+- An AI-generated proposal is reviewed before any target execution.
+- One accepted and one rejected AI recommendation are explained with evidence.
+- A meaningful corrective prompt addresses an identified defect, risk, omission, or unnecessary element, and the revised result is reviewed.
 
-A manual workflow earns full credit when the same plan and boundaries are documented without a code assistant.
+A manual plan may support the review but does not replace the required AI-generated proposal and corrective interaction.
 
 ### Ansible and application implementation — 25 points
 
@@ -126,11 +127,12 @@ Award 2 points for each item:
 
 1. Start from current reviewed `main` and create `assessment/course-1-database-about-page`.
 2. Run a two-run baseline.
-3. Document the exact assessment contract, assumptions, and minimal file plan.
-4. Create a safe planning prompt and bounded implementation prompt, or equivalent manual checklists.
-5. Document one accepted and one rejected recommendation.
-6. Implement without creating another table, database, user, or privilege.
-7. Complete local review and syntax/lint validation.
+3. Provide the AI assistant with the exact assessment contract and sanitized repository context. Do not provide the runtime secret, real inventory, private host information, or protected target content.
+4. Submit a safe planning prompt and review the response before requesting code.
+5. Submit a bounded implementation prompt that restricts the assistant to the minimum required files and prohibits target execution, a new database/table/user, privilege expansion, shell SQL, and hard-coded database output.
+6. Review the AI-generated proposal. Document one accepted and one rejected recommendation.
+7. Identify a substantive defect, risk, omission, or unnecessary element; submit a corrective prompt; and review the revised result.
+8. Apply only the reviewed result and complete local diff, syntax, and lint validation.
 
 Safe stopping point: implementation diff is reviewed and no target execution has begun.
 
@@ -194,6 +196,10 @@ Then:
 
 - [ ] Assessment began from reviewed `main`.
 - [ ] Two-run baseline was clean.
+- [ ] Sanitized planning and bounded implementation prompts were recorded.
+- [ ] The AI-generated proposal was reviewed before target execution.
+- [ ] One accepted and one rejected AI recommendation were explained.
+- [ ] A meaningful corrective prompt and revised result were recorded.
 - [ ] Exact `about` key and message were used.
 - [ ] Existing database, table, and limited user were reused.
 - [ ] No privilege expanded.
@@ -209,7 +215,7 @@ Then:
 
 ## Completion evidence
 
-A completed point-level rubric, mandatory safety-gate record, sanitized validation evidence, exact message validation, final local commit or remote branch, and a clean target state.
+A completed point-level rubric, mandatory safety-gate record, sanitized AI-development evidence in `docs/prompt-plan.md`, sanitized validation evidence, exact message validation, final local commit or remote branch, and a clean target state.
 
 ## Safe stopping point
 

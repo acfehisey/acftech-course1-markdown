@@ -19,3 +19,7 @@
 - Use SHA-256; do not use MD5.
 - Do not add roles, task includes, CI/CD, dynamic inventory, or frameworks unless a later course module requires them.
 - Return assumptions, files changed, commands run, validation, risks, rollback, and learner-review points.
+- When asked for a plan, return no implementation code.
+- Change or propose only the files allowed by the learner's bounded implementation prompt.
+- Never execute a playbook or connect to a target; the learner performs target confirmation, execution, and validation.
+- Treat learner corrections as review input and return a revised, reviewable proposal without expanding scope.

@@ -95,9 +95,13 @@ Confirm the target is the isolated RHEL 9 development host.
 
 ## 4. Implement packages and services
 
-Use `ansible.builtin.dnf` with `state: present`, not `latest`.
+Use the Module 3 AI-development cycle. Give the assistant this module's expected-state contract and sanitized current file contents. First request a minimal plan without code. After reviewing the plan, request a proposed diff limited to `vars/lamp.yml` and `playbooks/deploy_lamp.yml`.
+
+The prompt must require `ansible.builtin.dnf` with `state: present`, not `latest`.
 
 Use separate `ansible.builtin.systemd_service` tasks for `httpd` and `mariadb`. Define restart handlers only for later configuration changes; do not notify handlers for package presence or PHP source changes.
+
+Review the proposal for unnecessary variables, broad privilege escalation, `state: latest`, service loops that obscure results, and unnecessary handler notifications. Record one accepted and one rejected recommendation. Issue a corrective prompt for at least one substantive defect, risk, omission, or unnecessary element, then review the revised proposal before applying it.
 
 ## 5. Learner self-review gate
 
@@ -128,6 +132,9 @@ Investigate every unexpected change.
 - [ ] Real inventory is ignored and untracked.
 - [ ] Privilege escalation is limited to the development target scope.
 - [ ] Target identity and RHEL 9 version were confirmed.
+- [ ] Sanitized planning and bounded implementation prompts were recorded.
+- [ ] An AI-generated proposal and meaningful corrective prompt were reviewed.
+- [ ] One accepted and one rejected recommendation were explained.
 - [ ] The complete diff was self-reviewed before target execution.
 - [ ] First run completed.
 - [ ] Second run has no unexplained changes.
@@ -135,7 +142,7 @@ Investigate every unexpected change.
 
 ## Completion evidence
 
-Record the reviewed diff, check-mode result, first run, second run, package and service state, and any justified changed tasks in `docs/validation.md`.
+Record the AI-development evidence in `docs/prompt-plan.md`. Record the reviewed diff, check-mode result, first run, second run, package and service state, and any justified changed tasks in `docs/validation.md`.
 
 ## Safe stopping point
 

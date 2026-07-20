@@ -41,7 +41,7 @@ Open the course-content package and verify that hidden files are visible. When u
 - Use a RHEL 9 terminal for Ansible operations.
 - Confirm the terminal environment before running commands.
 
-Codex is optional. Another code assistant or a manual workflow is equally valid. When any assistant is used, restrict it to the learner repository and begin with read-only inspection.
+Codex is optional, but use of an AI assistant is required in the designated development exercises. ChatGPT or another code assistant is acceptable when it can follow the same repository, safety, and review boundaries. Restrict the assistant to sanitized learner-repository context and begin with read-only inspection. A manual plan may be prepared during a temporary assistant outage, but it does not replace the required AI-generated proposal and correction evidence.
 
 ## 3. Create the learner repository on `main`
 
@@ -132,6 +132,7 @@ git status
 
 - [ ] RHEL 9, Git, Python, and Ansible readiness checks passed.
 - [ ] Editor and terminal roles are clear.
+- [ ] An AI assistant is available for the designated development exercises.
 - [ ] All starter files were copied with hidden files preserved.
 - [ ] The ignored learner configuration was created and confirmed untracked.
 - [ ] The staged diff was reviewed before commit.

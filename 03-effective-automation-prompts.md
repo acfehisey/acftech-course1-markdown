@@ -22,7 +22,8 @@ Turn the LAMP project objective into a bounded design and prompt plan before imp
 
 - Define functional, Ansible, safety, and acceptance requirements.
 - Create a minimal file plan.
-- Write separate planning and implementation prompts for ChatGPT, Codex, another code assistant, or a manual workflow.
+- Write separate planning, implementation, and correction prompts for an AI assistant.
+- Evaluate generated recommendations and code instead of accepting them by default.
 - Reject roles, frameworks, and scope expansion without a requirement.
 
 ## Governing safety boundaries
@@ -51,13 +52,27 @@ Ask for assumptions, risks, minimal task sequence, acceptance tests, and human-r
 
 ### 4. Write the implementation boundary
 
-Limit the code assistant by file, module type, prohibited actions, validation commands, and target-access prohibition. When no code assistant is available, convert the same boundary into a manual implementation checklist and make each change yourself.
+Limit the AI assistant by allowed file, required Ansible module behavior, prohibited actions, validation commands, expected response format, and target-access prohibition. Require a proposed diff or complete contents only for the allowed files. Do not give the assistant permission to execute the playbook or access the target.
+
+### 5. Define the required AI-development cycle
+
+Use this cycle in Modules 5–9 and 13:
+
+1. Provide the expected-state contract and sanitized repository context.
+2. Request a plan without code and review its assumptions and scope.
+3. Request a bounded implementation proposal.
+4. Review every proposed change before applying or accepting it.
+5. Record at least one accepted and one rejected recommendation.
+6. Identify a defect, risk, omission, or unnecessary element and issue a corrective prompt.
+7. Review the revised result, then run local validation yourself.
+
+The correction must be meaningful. Formatting-only feedback does not demonstrate the required ability to evaluate generated automation.
 
 ## Validation and evidence
 
 - Design and prompt plan reviewed.
 - No target-changing implementation logic was generated prematurely.
-- A manual fallback is documented when no code assistant is available.
+- Planning, implementation, review, and correction evidence use only sanitized content.
 - Minimal structure justified.
 
 ## Checklist

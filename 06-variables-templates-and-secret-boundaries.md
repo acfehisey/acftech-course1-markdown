@@ -69,7 +69,13 @@ Manage `/etc/acftech-lamp-lab` as `root:apache` mode `0750` and the configuratio
 
 The public page loads the protected configuration but does not query MariaDB yet. It must return a harmless placeholder response and a successful HTTP status.
 
-### 4. Review before execution
+### 4. Generate and correct the implementation with AI
+
+Use the Module 3 AI-development cycle with this module's expected-state contract and sanitized current files. Do not include the real inventory, any password value, protected configuration content from a target, or SELinux data containing restricted host details.
+
+Request a plan first, then a proposed diff limited to the required files. Require purpose-built Ansible modules, explicit owner/group/mode and SELinux type, `no_log: true` for secret-bearing rendering, and no attempt to connect to MariaDB. Review the proposal and issue a meaningful corrective prompt before accepting the revised result. Record one accepted and one rejected recommendation.
+
+### 5. Review before execution
 
 Run:
 
@@ -83,7 +89,7 @@ ansible-playbook --syntax-check \
 
 Confirm the development target and review all path, owner, group, mode, and `no_log` settings.
 
-### 5. Execute twice
+### 6. Execute twice
 
 ```bash
 ansible-playbook \
@@ -145,6 +151,9 @@ No new denial caused by this module should remain unresolved. If Apache cannot r
 
 - [ ] Required variables and paths match the expected-state contract.
 - [ ] No secret value exists in Git, AI prompts, or validation evidence.
+- [ ] Sanitized planning, implementation, and corrective prompts were recorded.
+- [ ] An AI-generated proposal and revised result were reviewed.
+- [ ] One accepted and one rejected recommendation were explained.
 - [ ] Complete diff and target identity were reviewed before execution.
 - [ ] File owner, group, and mode were validated.
 - [ ] SELinux remained enforcing.
@@ -155,7 +164,7 @@ No new denial caused by this module should remain unresolved. If Apache cannot r
 
 ## Completion evidence
 
-Record the three target paths, owner/group/mode results, SELinux enforcement result, relevant labels, AVC review result, HTTP result, and first- and second-run recaps. Commit the template and secret-boundary milestone.
+Record the AI-development evidence in `docs/prompt-plan.md`. Record the three target paths, owner/group/mode results, SELinux enforcement result, relevant labels, AVC review result, HTTP result, and first- and second-run recaps. Commit the template and secret-boundary milestone.
 
 ## Safe stopping point
 

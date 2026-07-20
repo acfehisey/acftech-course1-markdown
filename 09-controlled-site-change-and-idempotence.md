@@ -69,7 +69,9 @@ Run the existing playbook and record no unexplained changes before editing.
 
 ### 2. Implement the bounded change
 
-Add minimal about-page variables, update the home template link, create `about.php.j2`, and add one template task without an Apache notification.
+Use the Module 3 AI-development cycle. Give the assistant this module's expected-state contract and sanitized current templates, variables, and playbook. Request a plan first, then a proposed diff limited to the required files.
+
+Require minimal about-page variables, an updated home-template link, a new `about.php.j2`, and one template task without an Apache notification. Review the proposal for hard-coded environment data, unrelated application changes, unnecessary service notifications, duplicated markup, and loss of database-backed home behavior. Record one accepted and one rejected recommendation, issue a meaningful corrective prompt, and review the revised result before applying it.
 
 ### 3. Validate both pages
 
@@ -88,6 +90,9 @@ The first change run changes only the two pages. The second run reports both as 
 ## Checklist
 
 - [ ] Required inputs and learner configuration values are available.
+- [ ] Sanitized planning and bounded implementation prompts were recorded.
+- [ ] An AI-generated proposal and meaningful corrective prompt were reviewed.
+- [ ] One accepted and one rejected recommendation were explained.
 - [ ] The proposed change was reviewed before implementation or execution.
 - [ ] Local validation completed.
 - [ ] Target changes, when applicable, were run only on the learner-confirmed development system.
@@ -96,6 +101,7 @@ The first change run changes only the two pages. The second run reports both as 
 
 ## Completion evidence
 
+- AI-development evidence recorded in `docs/prompt-plan.md`.
 - Controlled site-change milestone committed.
 
 ## Safe stopping point

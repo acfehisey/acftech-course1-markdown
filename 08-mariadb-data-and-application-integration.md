@@ -8,7 +8,7 @@ module_number: 8
 estimated_active_time: 75-105 minutes total
 micro_phases:
   - 8A dependency and secret readiness: 25-35 minutes
-  - 8B plan, implement, and review: 25-35 minutes
+  - 8B AI plan, implement, correct, and review: 25-35 minutes
   - 8C execute, idempotence, and drift: 25-35 minutes
 operational_impact: development target change
 training_operating_system: rhel_9
@@ -129,9 +129,10 @@ Safe stopping point: dependencies and secret delivery are ready; no database obj
 
 ## Phase 8B - Plan, implement, and review
 
-1. Document the database, user, privilege, table, and row plan.
-2. Self-review the plan against the expected-state contract.
-3. Implement without target execution:
+1. Give the AI assistant the expected-state contract, dependency decision, and sanitized current files. Never provide the runtime password, real inventory, private host data, or protected target content.
+2. Ask for a database, user, privilege, table, row, protected-configuration, and PHP integration plan without code.
+3. Self-review the plan against the expected-state and runtime-secret contracts.
+4. Request a proposed diff limited to the required files. Require the proposal to implement without target execution:
    - Database creation with a purpose-built module
    - Localhost application user with `SELECT` only
    - Table creation with the selected collection's query module or another reviewed purpose-built method
@@ -139,9 +140,11 @@ Safe stopping point: dependencies and secret delivery are ready; no database obj
    - Protected PHP configuration with `no_log: true`
    - PDO query using a prepared statement
    - HTML-escaped database output and generic public errors
-4. Run `git diff --check`, syntax check, and lint when available.
-5. Review the complete diff and confirm no secret, privilege expansion, shell SQL, or new database appears.
-6. Confirm the target is the learner-confirmed isolated RHEL 9 development target.
+5. Review the proposal for secrets, privilege expansion, shell SQL, non-idempotent queries, unsafe public errors, and unnecessary database objects. Record one accepted and one rejected recommendation.
+6. Issue a meaningful corrective prompt for a defect, risk, omission, or unnecessary element and review the revised result before applying it.
+7. Run `git diff --check`, syntax check, and lint when available.
+8. Review the complete diff and confirm no secret, privilege expansion, shell SQL, or new database appears.
+9. Confirm the target is the learner-confirmed isolated RHEL 9 development target.
 
 Safe stopping point: implementation is locally validated and self-reviewed; no database execution has begun.
 
@@ -185,6 +188,9 @@ Repeat the final playbook command with identical inputs for idempotence.
 - [ ] `python3-PyMySQL` was added in Module 8, not Module 5.
 - [ ] Unix-socket or other learner-selected administrative access was verified.
 - [ ] Runtime password remained outside Git, AI, command text, and evidence.
+- [ ] Sanitized planning and bounded implementation prompts were recorded.
+- [ ] An AI-generated proposal and meaningful corrective prompt were reviewed.
+- [ ] One accepted and one rejected recommendation were explained.
 - [ ] Database, table, row, user, and privilege match the expected-state contract.
 - [ ] Complete implementation diff was reviewed before execution.
 - [ ] First run passed.
@@ -193,7 +199,7 @@ Repeat the final playbook command with identical inputs for idempotence.
 
 ## Completion evidence
 
-Record controller version, pinned collection name/version, compatibility evidence, secret-source method without the value, database identifiers, application privilege, first and second runs, drift correction, and final HTTP validation.
+Record the AI-development evidence in `docs/prompt-plan.md`. Record controller version, pinned collection name/version, compatibility evidence, secret-source method without the value, database identifiers, application privilege, first and second runs, drift correction, and final HTTP validation.
 
 ## Safe stopping point
 

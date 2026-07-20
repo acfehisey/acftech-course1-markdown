@@ -87,7 +87,9 @@ When direct target-to-control connectivity is not available, use a learner-contr
 
 ## 3. Implement a checksum-gated workflow
 
-Use this task sequence:
+Use the Module 3 AI-development cycle. Give the assistant the expected-state contract, sanitized current files, the non-secret URL pattern, and the calculated SHA-256 value. Request a plan before code, then request a proposed diff limited to `vars/lamp.yml` and `playbooks/deploy_lamp.yml`.
+
+The generated design must satisfy this behavioral sequence:
 
 1. Ensure `/opt/acftech/course1` exists.
 2. Use `ansible.builtin.stat` with `checksum_algorithm: sha256` on the final path.
@@ -100,6 +102,8 @@ Use this task sequence:
 5. Do not use `shell`, `command`, `curl`, or `wget` in the playbook.
 
 The final-file checksum gate prevents create/download/delete tasks from changing on an identical second run.
+
+Review the generated proposal for repeated temporary work, unsafe sources, executable permissions, non-FIPS hashes, command-based downloads, and cleanup that can run after a failed placement. Record one accepted and one rejected recommendation. Issue a meaningful corrective prompt and review the revised result before applying it.
 
 ## 4. Learner self-review gate
 
@@ -153,6 +157,9 @@ Temporarily change one configured checksum character and confirm download valida
 - [ ] A target-reachable, development-only source was confirmed.
 - [ ] Final path and mode match the contract.
 - [ ] Artifact is never executed.
+- [ ] Sanitized planning and bounded implementation prompts were recorded.
+- [ ] An AI-generated proposal and meaningful corrective prompt were reviewed.
+- [ ] One accepted and one rejected recommendation were explained.
 - [ ] Temporary work is gated by the final-file checksum.
 - [ ] Complete diff was self-reviewed.
 - [ ] Successful cleanup was validated.
@@ -161,7 +168,7 @@ Temporarily change one configured checksum character and confirm download valida
 
 ## Completion evidence
 
-Record the filename, SHA-256, source pattern without private addresses, connectivity result, expected content, first-run changes, checksum-failure result, cleanup result, and clean second-run task recap.
+Record the AI-development evidence in `docs/prompt-plan.md`. Record the filename, SHA-256, source pattern without private addresses, connectivity result, expected content, first-run changes, checksum-failure result, cleanup result, and clean second-run task recap.
 
 ## Safe stopping point
 

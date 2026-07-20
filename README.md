@@ -56,9 +56,13 @@ The following are mandatory course rules for every learner:
 
 Learners working within ACF/HHS must also follow the current internal policies available to them. Learners outside ACF/HHS should follow their own applicable rules while preserving the mandatory course safety rules above.
 
-## Course-assistant availability
+## AI-assisted development requirement
 
-Codex is optional. Modules that mention Codex also support another code assistant or a fully manual inspection and implementation path. The learner must preserve the same file boundaries, safety rules, diff review, and validation regardless of tool choice.
+An AI assistant is required for the designated planning, implementation, correction, and assessment exercises. Codex is optional; learners may use ChatGPT or another code assistant that can work within the same safety and file boundaries.
+
+The learner, not the assistant, remains responsible for every decision, diff, target action, and validation result. AI receives only sanitized requirements and repository context. It must never receive credentials, secrets, private inventory, restricted host information, or target access.
+
+If an AI assistant is temporarily unavailable, the learner may complete prerequisite checks and prepare a manual plan, but the designated AI-development cycle remains incomplete until the learner records a sanitized prompt, reviews an AI-generated proposal, requests a correction, and validates the revised result.
 
 ## Dependency release note
 

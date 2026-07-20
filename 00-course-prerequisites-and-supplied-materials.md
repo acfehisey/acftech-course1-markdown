@@ -49,6 +49,13 @@ ansible --version
 ansible-playbook --version
 ```
 
+Required AI readiness:
+
+- Access to ChatGPT or another AI assistant that can produce Ansible plans and bounded code proposals from sanitized context.
+- A way to preserve sanitized prompts, response summaries, and human-review decisions in the learner repository.
+
+Codex is optional. If no AI assistant is available by Module 5, stop after preparing the manual plan; the required AI-development exercises cannot be completed manually.
+
 Recommended tools:
 
 - Git 2.x or later
@@ -56,7 +63,6 @@ Recommended tools:
 - A learner-selected Ansible Core version compatible with the chosen collections
 - `ansible-lint`, when available
 - VS Code on RHEL 9 or Windows
-- ChatGPT access
 - Codex access when available
 
 VS Code and Codex are helpful but optional. Equivalent editors and manual Git commands are acceptable.
